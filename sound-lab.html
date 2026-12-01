@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@400;900&family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Jersey+15&display=swap" rel="stylesheet">
 <style>
 /* Neon arcade lab: a live animated sky behind a glass game panel, with Beep's sticky guide beside it. One deliberate dark look. */
 :root {
@@ -11,14 +11,15 @@
   --ink: #F4F6FF; --muted: #AAB5F2;
   --cyan: #37F2FF; --pink: #FF3DA8; --lime: #B8FF3D; --sun: #FFD23F; --vio: #9A6BFF; --orange: #FF8A3D;
   --good: #4DFFA8; --bad: #FF5C7A; --navy: #101650;
-  --f-display: 'Londrina Solid', 'Trebuchet MS', system-ui, sans-serif;
-  --f-body: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --f-mono: 'Space Mono', ui-monospace, Menlo, monospace;
+  --f-display: 'Jersey 10', 'Trebuchet MS', system-ui, sans-serif;
+  --f-body: 'Jersey 15', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono: 'Jersey 15', ui-monospace, Menlo, monospace; --bg1: #1D2680; --bg2: #4A1580; --rad: 28px;
 }
 * { box-sizing: border-box; }
+html { font-size: 19px; }
 body {
-  background: radial-gradient(1100px 700px at 12% -8%, #1D2680 0%, transparent 60%), radial-gradient(900px 600px at 100% 8%, #4A1580 0%, transparent 55%), var(--bg);
-  background-attachment: fixed; color: var(--ink); font-family: var(--f-body); font-size: 17px; line-height: 1.5; overflow-x: hidden;
+  background: radial-gradient(1100px 700px at 12% -8%, var(--bg1) 0%, transparent 60%), radial-gradient(900px 600px at 100% 8%, var(--bg2) 0%, transparent 55%), var(--bg);
+  background-attachment: fixed; color: var(--ink); font-family: var(--f-body); font-size: 1.12rem; line-height: 1.4; overflow-x: hidden;
 }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
 h1, h2, h3 { font-family: var(--f-display); font-weight: 400; line-height: 1.1; margin: 0; text-wrap: balance; letter-spacing: .01em; }
@@ -30,7 +31,7 @@ button { font-family: inherit; }
 
 .wrap { position: relative; z-index: 2; max-width: 1140px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 14px 44px; }
 .top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding-bottom: 14px; }
-.brand { font-family: var(--f-display); font-size: 1.7rem; margin-right: auto; display: flex; align-items: center; gap: 10px; text-shadow: 0 0 22px rgba(55,242,255,.6); }
+.brand { font-family: var(--f-display); font-size: 2.1rem; margin-right: auto; display: flex; align-items: center; gap: 10px; text-shadow: 3px 3px 0 rgba(0,0,0,.55); }
 .brand i { width: 16px; height: 16px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 4px rgba(55,242,255,.25), 0 0 20px var(--cyan); animation: pulse 1.2s ease-in-out infinite alternate; }
 .hud { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: var(--panel); border: 2px solid var(--line); font-weight: 800; font-size: .9rem; color: var(--ink); }
@@ -75,33 +76,33 @@ button.pill[aria-pressed="false"] { color: var(--muted); text-decoration: line-t
 @keyframes pulse { to { opacity: .35; } }
 @keyframes wave { to { transform: rotate(-40deg); } }
 @keyframes dance { from { transform: rotate(-7deg) translateY(0); } to { transform: rotate(7deg) translateY(-10px); } }
-.bubble { position: relative; background: var(--panel); border: 2px solid var(--line); border-radius: 20px; padding: 10px 12px; font-weight: 800; font-size: .92rem; line-height: 1.35; max-height: 8.4em; overflow-y: auto; box-shadow: 0 0 30px rgba(55,242,255,.12); }
+.bubble { font-size: 1.05rem; position: relative; background: var(--panel); border: 2px solid var(--line); border-radius: 20px; padding: 10px 12px; font-weight: 800; font-size: .92rem; line-height: 1.35; max-height: 8.4em; overflow-y: auto; box-shadow: 0 0 30px rgba(55,242,255,.12); }
 @media (min-width: 900px) { .bubble { font-size: 1.05rem; padding: 14px 16px; max-height: none; line-height: 1.45; } }
 .bubble .w { transition: color .12s, text-shadow .12s; }
 .bubble.kon .w { color: var(--muted); } .bubble.kon .w.past { color: var(--ink); }
 .bubble.kon .w.on { color: var(--sun); text-shadow: 0 0 12px var(--sun); }
 
 /* stage */
-.stage { background: var(--panel); border: 2px solid var(--line); border-radius: 28px; padding: 20px; min-width: 0; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 24px 70px rgba(0,0,0,.45), inset 0 0 50px rgba(90,110,255,.08); }
+.stage { background: var(--panel); border: 2px solid var(--line); border-radius: var(--rad); padding: 20px; min-width: 0; display: flex; flex-direction: column; gap: 14px; box-shadow: 8px 8px 0 rgba(0,0,0,.4), 0 0 40px color-mix(in srgb, var(--cyan) 18%, transparent), inset 0 0 50px color-mix(in srgb, var(--cyan) 8%, transparent); }
 @media (min-width: 640px) { .stage { padding: 28px; } }
-.kicker { font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); }
-.stage h2 { font-size: clamp(1.9rem, 5vw, 2.8rem); text-shadow: 0 0 24px rgba(255,61,168,.45); }
+.kicker { font-size: .88rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); }
+.stage h2 { font-size: clamp(2.4rem, 6.5vw, 3.6rem); color: #D6F6FF; text-shadow: 3px 3px 0 color-mix(in srgb, var(--cyan) 40%, #000), 6px 6px 0 rgba(0,0,0,.35); }
 .lead { color: var(--muted); font-weight: 700; max-width: 62ch; }
 .activity { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .nav { display: flex; justify-content: flex-end; gap: 10px; padding-top: 4px; }
-.btn { font-family: var(--f-display); font-size: 1.1rem; padding: 12px 24px; border-radius: 16px; border: 0; background: linear-gradient(180deg, #5BF6FF, #20BFE0); color: #04112B; box-shadow: 0 5px 0 #0B7F96, 0 0 26px rgba(55,242,255,.5); cursor: pointer; transition: transform .08s, box-shadow .08s, filter .15s; letter-spacing: .02em; }
+.btn { font-family: var(--f-display); font-size: 1.5rem; padding: 12px 24px; border-radius: 14px; border: 3px solid #04112B; background: linear-gradient(180deg, color-mix(in srgb, var(--cyan) 70%, #fff), var(--cyan)); color: #04112B; box-shadow: 0 5px 0 color-mix(in srgb, var(--cyan) 45%, #000), 0 0 26px color-mix(in srgb, var(--cyan) 50%, transparent); cursor: pointer; transition: transform .08s, box-shadow .08s, filter .15s; letter-spacing: .02em; }
 .btn:hover { filter: brightness(1.12); transform: translateY(-2px); }
-.btn:active { transform: translateY(5px); box-shadow: 0 0 0 #0B7F96, 0 0 18px rgba(55,242,255,.5); }
-.btn.pink { background: linear-gradient(180deg, #FF6FC0, #E02388); color: #fff; box-shadow: 0 5px 0 #8E1058, 0 0 26px rgba(255,61,168,.55); }
+.btn:active { transform: translateY(5px); box-shadow: 0 0 0 transparent; }
+.btn.pink { background: linear-gradient(180deg, color-mix(in srgb, var(--pink) 70%, #fff), var(--pink)); color: #fff; text-shadow: 2px 2px 0 rgba(0,0,0,.4); box-shadow: 0 5px 0 color-mix(in srgb, var(--pink) 45%, #000), 0 0 26px color-mix(in srgb, var(--pink) 55%, transparent); }
 .btn.sun { background: linear-gradient(180deg, #FFE066, #FFB300); color: #2A1A00; box-shadow: 0 5px 0 #A86F00, 0 0 26px rgba(255,210,63,.5); }
 .btn.ghost { background: rgba(255,255,255,.06); color: var(--ink); border: 2px solid var(--line); box-shadow: none; }
-.btn.big { font-size: 1.5rem; padding: 18px 34px; border-radius: 22px; }
+.btn.big { font-size: 2rem; padding: 18px 34px; border-radius: 22px; }
 .btn:disabled { opacity: .4; cursor: not-allowed; transform: none; filter: grayscale(.6); }
 .btn.ready { animation: ready .8s ease-in-out infinite alternate; }
 .btn.pulse { animation: ready .7s ease-in-out infinite alternate; }
 @keyframes ready { to { transform: scale(1.07); filter: brightness(1.2); } }
 .card { background: var(--panel2); border: 2px solid var(--line); border-radius: 18px; padding: 14px 16px; min-width: 0; }
-.card h3 { font-size: 1.15rem; margin-bottom: 4px; color: var(--sun); }
+.card h3 { font-size: 1.5rem; margin-bottom: 4px; color: var(--sun); }
 .card p { color: var(--muted); font-weight: 700; font-size: .95rem; }
 .hint { font-size: .9rem; color: var(--muted); font-weight: 800; }
 .mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
@@ -123,7 +124,7 @@ input[type=range] { width: 100%; accent-color: var(--pink); height: 28px; margin
 /* quiz */
 .quiz { background: linear-gradient(160deg, rgba(154,107,255,.25), rgba(255,61,168,.12)); border: 2px solid var(--vio); border-radius: 22px; padding: 16px; display: grid; gap: 10px; box-shadow: 0 0 40px rgba(154,107,255,.25); }
 .quiz .q-kicker { font-size: .75rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--sun); }
-.quiz h3 { font-size: 1.4rem; }
+.quiz h3 { font-size: 1.9rem; }
 .opts { display: grid; gap: 8px; }
 .opt { display: flex; gap: 12px; align-items: center; text-align: left; padding: 11px 14px; border-radius: 14px; border: 2px solid var(--line); background: rgba(8,12,44,.7); color: var(--ink); font-weight: 800; font-size: 1rem; cursor: pointer; transition: transform .12s, border-color .12s; }
 .opt:hover:not(:disabled) { border-color: var(--cyan); transform: translateX(5px) scale(1.01); }
@@ -155,16 +156,37 @@ input[type=range] { width: 100%; accent-color: var(--pink); height: 28px; margin
 #helix { width: min(330px, 80vw); height: min(54vh, 470px); display: block; }
 .studio { text-align: center; display: grid; gap: 0; line-height: .95; position: relative; z-index: 1; }
 .studio span { font-family: var(--f-display); letter-spacing: .09em; background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 2px rgba(4,18,40,.9); paint-order: stroke fill; animation: shine 3.2s linear infinite; }
-.studio .s1 { font-size: clamp(2.2rem, 9vw, 3.6rem); background-image: linear-gradient(100deg, #8FD8F4 20%, #FFFFFF 40%, #8FD8F4 60%); filter: drop-shadow(0 0 14px rgba(120,210,255,.7)); }
-.studio .s2 { font-size: clamp(2.2rem, 10vw, 4rem); background-image: linear-gradient(100deg, #5BD64F 20%, #E6FFA0 40%, #5BD64F 60%); filter: drop-shadow(0 0 14px rgba(120,255,90,.55)); }
+.studio .s1 { font-size: clamp(3rem, 12vw, 5rem); background-image: linear-gradient(100deg, #8FD8F4 20%, #FFFFFF 40%, #8FD8F4 60%); filter: drop-shadow(0 0 14px rgba(120,210,255,.7)); }
+.studio .s2 { font-size: clamp(3rem, 13vw, 5.4rem); background-image: linear-gradient(100deg, #5BD64F 20%, #E6FFA0 40%, #5BD64F 60%); filter: drop-shadow(0 0 14px rgba(120,255,90,.55)); }
 @keyframes shine { from { background-position: 120% 0; } to { background-position: -100% 0; } }
 .ld-bar { width: min(300px, 70vw); height: 12px; border-radius: 8px; border: 2px solid rgba(143,216,244,.5); background: rgba(0,0,0,.35); overflow: hidden; position: relative; z-index: 1; }
 .ld-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #3E7BE0, #8FD8F4, #B8FF3D); box-shadow: 0 0 14px #8FD8F4; }
-.ld-txt { position: relative; z-index: 1; font-family: var(--f-display); font-weight: 900; font-size: 1.3rem; letter-spacing: .18em; color: #BFEFFF; text-shadow: 0 0 12px #6FB8FF; }
+.ld-txt { position: relative; z-index: 1; font-family: var(--f-display); font-weight: 400; font-size: 1.7rem; letter-spacing: .18em; color: #BFEFFF; text-shadow: 0 0 12px #6FB8FF; }
 .ld-txt span { animation: dotb 1.2s infinite; } .ld-txt span:nth-child(2) { animation-delay: .2s; } .ld-txt span:nth-child(3) { animation-delay: .4s; }
 @keyframes dotb { 0%, 60%, 100% { opacity: .2; } 30% { opacity: 1; } }
-h1, h2, h3, .brand, .btn, .hot, .studio span, .cert .name, .dcard { font-weight: 900; }
+h1, h2, h3, .brand, .btn, .hot, .studio span, .cert .name, .dcard { font-weight: 700; }
 .btn { letter-spacing: .04em; }
+/* pixel type: hard offset shadows like the studio logo */
+body, body * { font-weight: 400 !important; }
+body { font-variant-ligatures: none; }
+.bubble { font-size: 1.1rem !important; line-height: 1.25 !important; }
+@media (min-width: 900px) { .bubble { font-size: 1.3rem !important; } }
+.opt { font-size: 1.2rem; } .missions li { font-size: 1.15rem; } .hint { font-size: 1.1rem; } .pill { font-size: 1.05rem; }
+.studio span { -webkit-text-stroke: 0; font-weight: 700; letter-spacing: .06em; }
+.studio .s1 { filter: drop-shadow(0 4px 0 #0E3A55) drop-shadow(0 0 14px rgba(120,210,255,.7)); }
+.studio .s2 { filter: drop-shadow(0 4px 0 #0E3A1E) drop-shadow(0 0 14px rgba(120,255,90,.55)); }
+.quiz h3, .card h3 { text-shadow: 2px 2px 0 rgba(0,0,0,.55); }
+.btn.pink { color: var(--on-pink, #fff); text-shadow: none; }
+.btn.sun { border-color: #2A1A00; }
+.opt, .missions li, .pill, .bubble, .kicker { font-weight: 600; }
+.stage h2 .ch { display: inline-block; will-change: transform; }
+.robot .head { transform: rotate(var(--tilt, 0deg)); }
+.robot.think .eyes { transform: translate(0, -7px); }
+.robot.wow .eye { transform: scale(1.35); animation: none; }
+.robot .ant { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 2.4s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+.btn:hover { animation: wob .35s; }
+@keyframes wob { 30% { transform: translateY(-3px) rotate(-1.5deg); } 70% { transform: translateY(-3px) rotate(1.5deg); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; } }
 </style>
 
@@ -192,8 +214,8 @@ h1, h2, h3, .brand, .btn, .hot, .studio span, .cert .name, .dcard { font-weight:
         <button class="replay" id="replayBtn" type="button" hidden>Say it again</button>
         <svg class="robot off" id="robot" viewBox="0 0 200 230" role="img" aria-label="Beep, a friendly robot">
           <g class="bob">
-            <line x1="100" y1="16" x2="100" y2="42" stroke="#5566E6" stroke-width="6" stroke-linecap="round"/>
-            <circle class="bulb" cx="100" cy="14" r="10"/>
+            <g class="ant"><line x1="100" y1="16" x2="100" y2="42" stroke="#5566E6" stroke-width="6" stroke-linecap="round"/>
+            <circle class="bulb" cx="100" cy="14" r="10"/></g>
             <g class="arm l"><rect x="14" y="140" width="22" height="58" rx="11"/></g>
             <g class="arm r"><rect x="164" y="140" width="22" height="58" rx="11"/></g>
             <rect x="58" y="136" width="84" height="74" rx="24" fill="#7C8DFF"/>
@@ -249,7 +271,7 @@ let cleanups = [];
 const onLeave = fn => cleanups.push(fn);
 function setupCanvas(cv) {
   const ctx = cv.getContext('2d'), size = { w: 300, h: 150 };
-  const fit = () => { const r = cv.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1); size.w = r.width; size.h = r.height; cv.width = Math.max(1, Math.round(r.width * d)); cv.height = Math.max(1, Math.round(r.height * d)); ctx.setTransform(d, 0, 0, d, 0, 0); };
+  const fit = () => { const w = cv.clientWidth || 300, hh = cv.clientHeight || 150, d = Math.min(2, window.devicePixelRatio || 1); size.w = w; size.h = hh; cv.width = Math.max(1, Math.round(w * d)); cv.height = Math.max(1, Math.round(hh * d)); ctx.setTransform(d, 0, 0, d, 0, 0); };
   fit(); if (window.ResizeObserver) { const ro = new ResizeObserver(fit); ro.observe(cv); onLeave(() => ro.disconnect()); }
   return { ctx, size };
 }
@@ -258,8 +280,8 @@ function loop(fn) {
   const tick = ts => { if (!on) return; const t = ts / 1000, dt = Math.min(.05, t - last); last = t; try { fn(t, dt); } catch (e) { console.error(e); } id = requestAnimationFrame(tick); };
   id = requestAnimationFrame(tick); onLeave(() => { on = false; cancelAnimationFrame(id); });
 }
-const ptr = (cv, e) => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
-const toClient = (cv, x, y) => { const r = cv.getBoundingClientRect(); return { x: r.left + x, y: r.top + y }; };
+const ptr = (cv, e) => { const r = cv.getBoundingClientRect(), kx = r.width ? cv.clientWidth / r.width : 1, ky = r.height ? cv.clientHeight / r.height : 1; return { x: (e.clientX - r.left) * kx, y: (e.clientY - r.top) * ky }; };
+const toClient = (cv, x, y) => { const r = cv.getBoundingClientRect(), kx = cv.clientWidth ? r.width / cv.clientWidth : 1, ky = cv.clientHeight ? r.height / cv.clientHeight : 1; return { x: r.left + x * kx, y: r.top + y * ky }; };
 const buzz = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
 
 /* ---------- sound engine ---------- */
@@ -286,7 +308,7 @@ const A = {
     osc.frequency.setValueAtTime(f, t); if (o.slide) osc.frequency.exponentialRampToValueAtTime(o.slide, t + d);
     this.env(g, t, o.gain == null ? .16 : o.gain, o.attack || .01, d); osc.connect(g); g.connect(this.master); osc.start(t); osc.stop(t + d + .05);
   },
-  blip(f, g) { if (!state.voice) return; this.tone(f, .07, { type: 'square', gain: g, force: true }); },
+  blip(f, g) { if (!state.voice) return; this.tone(f, .08, { type: 'square', gain: g, force: true, slide: f * 1.18 }); },
   pluck(f, v) {
     this.pulse(.7); if (!state.fx || !this.ensure()) return; const c = this.ctx, t = c.currentTime;
     [[1, 1, 'triangle'], [2, .45, 'sine'], [3, .25, 'sine']].forEach(([m, a, ty]) => { const o = c.createOscillator(), g = c.createGain(); o.type = ty; o.frequency.value = f * m; this.env(g, t, v * a, .005, 1.8 / m ** .4); o.connect(g); g.connect(this.master); o.start(t); o.stop(t + 2); });
@@ -337,11 +359,58 @@ const FX = {
   confetti(n) { const cols = [C.pink, C.sun, C.lime, C.cyan, C.vio, C.orange]; for (let i = 0; i < n; i++) this.parts.push({ x: rand(0, VW), y: rand(-VH * .6, 0), vx: rand(-60, 60), vy: rand(120, 300), life: rand(3, 6), t: 0, c: cols[i % 6], r: rand(4, 9), g: 40, rect: true, rot: rand(0, 6), vr: rand(-8, 8) }); },
   shakeIt(v) { this.shake = Math.max(this.shake, v); }
 };
+
+/* ---------- a different color world for every mission ---------- */
+const WORLDS = [
+  { bg: '#070A1F', b1: '#1D2680', b2: '#4A1580', cyan: '#37F2FF', pink: '#FF3DA8', vio: '#9A6BFF', line: 'rgba(125,145,255,.32)', panel: 'rgba(16,22,64,.90)', rad: '28px', onpink: '#fff' },
+  { bg: '#1A0618', b1: '#7A1550', b2: '#C2410C', cyan: '#FF9F43', pink: '#FF4D8D', vio: '#FFD23F', line: 'rgba(255,150,120,.38)', panel: 'rgba(48,10,40,.90)', rad: '44px', onpink: '#fff' },
+  { bg: '#02161F', b1: '#055A6E', b2: '#0B3B8C', cyan: '#2DE2E6', pink: '#7CF2C9', vio: '#4D9BFF', line: 'rgba(80,220,230,.34)', panel: 'rgba(4,36,52,.90)', rad: '20px', onpink: '#04202E' },
+  { bg: '#10062A', b1: '#4C1D95', b2: '#BE185D', cyan: '#B8FF3D', pink: '#FF3DD0', vio: '#7C5CFF', line: 'rgba(190,140,255,.4)', panel: 'rgba(28,10,66,.90)', rad: '6px', onpink: '#fff' },
+  { bg: '#080D14', b1: '#1E2B3C', b2: '#33415A', cyan: '#FFE45E', pink: '#8FB4FF', vio: '#7F93B8', line: 'rgba(150,170,200,.36)', panel: 'rgba(14,20,30,.92)', rad: '12px', onpink: '#06101F' },
+  { bg: '#1A0D04', b1: '#7C3A0E', b2: '#B45309', cyan: '#FFC145', pink: '#FF6F59', vio: '#C79A5B', line: 'rgba(255,190,110,.38)', panel: 'rgba(40,20,8,.90)', rad: '36px', onpink: '#2A0A04' },
+  { bg: '#16060A', b1: '#8A1226', b2: '#C2410C', cyan: '#FFFFFF', pink: '#FFD23F', vio: '#FF5C5C', line: 'rgba(255,120,120,.38)', panel: 'rgba(40,8,14,.90)', rad: '4px', onpink: '#2A1A00' },
+  { bg: '#02120A', b1: '#0A5C34', b2: '#064E3B', cyan: '#4DFFA8', pink: '#B8FF3D', vio: '#2DD4BF', line: 'rgba(90,255,170,.34)', panel: 'rgba(3,28,16,.92)', rad: '0px', onpink: '#04140A' },
+  { bg: '#140A2E', b1: '#6D28D9', b2: '#F59E0B', cyan: '#FFD23F', pink: '#FF6FC0', vio: '#37F2FF', line: 'rgba(255,215,100,.42)', panel: 'rgba(30,14,70,.90)', rad: '32px', onpink: '#2A0A1E' }
+];
+let curWorld = 0;
+function setWorld(i) {
+  const w = WORLDS[i] || WORLDS[0], r = document.documentElement.style; curWorld = i;
+  r.setProperty('--bg', w.bg); r.setProperty('--bg1', w.b1); r.setProperty('--bg2', w.b2); r.setProperty('--cyan', w.cyan); r.setProperty('--pink', w.pink); r.setProperty('--vio', w.vio);
+  r.setProperty('--line', w.line); r.setProperty('--panel', w.panel); r.setProperty('--rad', w.rad); r.setProperty('--on-pink', w.onpink);
+  C.cyan = w.cyan; C.pink = w.pink; C.vio = w.vio;
+}
+const amb = { w: -1, items: [], flash: 0, bolt: null, boltT: 0, nextBolt: 3 };
+const ambSpawn = init => ({ x: Math.random() * VW, y: init ? Math.random() * VH : VH + 20, s: rand(.4, 1.4), p: rand(0, 6.28) });
+function ambient(t, dt, lv) {
+  if (amb.w !== curWorld) { amb.w = curWorld; amb.items = []; const n = { 1: 26, 2: 40, 4: 140, 5: 40, 6: 28, 8: 50 }[curWorld] || 0; for (let i = 0; i < n; i++) amb.items.push(ambSpawn(true)); }
+  const w = curWorld, c1 = C.cyan, c2 = C.pink, c3 = C.vio;
+  if (w === 1 || w === 8) {
+    amb.items.forEach((o, i) => { o.y -= dt * (30 + o.s * 40); o.x += Math.sin(t + o.p) * .4; if (o.y < -40) Object.assign(o, ambSpawn(false)); bgc.globalAlpha = .22 + lv * .3; bgc.strokeStyle = [c1, c2, c3][i % 3]; bgc.lineWidth = 3; bgc.beginPath(); bgc.arc(o.x, o.y, 8 + o.s * 12, 0, 6.2832); bgc.stroke(); if (i % 4 === 0) { bgc.fillStyle = bgc.strokeStyle; bgc.fillRect(o.x + 6 + o.s * 12, o.y - 26 - o.s * 8, 4, 26 + o.s * 8); } bgc.globalAlpha = 1; });
+  } else if (w === 2) {
+    amb.items.forEach(o => { o.y -= dt * (25 + o.s * 70); o.x += Math.sin(t * 1.4 + o.p) * .7; if (o.y < -20) Object.assign(o, ambSpawn(false)); bgc.globalAlpha = .3; bgc.strokeStyle = '#CFFFFF'; bgc.lineWidth = 2; bgc.beginPath(); bgc.arc(o.x, o.y, 4 + o.s * 9, 0, 6.2832); bgc.stroke(); bgc.fillStyle = '#fff'; bgc.fillRect(o.x - 3, o.y - 4, 3, 3); bgc.globalAlpha = 1; });
+  } else if (w === 3) {
+    for (let k = 0; k < 7; k++) { const a = Math.sin(t * .6 + k * 1.3) * 160, x0 = VW * (k + .5) / 7; bgc.globalAlpha = .08 + lv * .14; bgc.fillStyle = [c1, c2, c3][k % 3]; bgc.beginPath(); bgc.moveTo(x0 - 6, 0); bgc.lineTo(x0 + 6, 0); bgc.lineTo(x0 + a + 140, VH * 1.1); bgc.lineTo(x0 + a - 140, VH * 1.1); bgc.fill(); }
+    bgc.globalAlpha = 1;
+  } else if (w === 4) {
+    bgc.strokeStyle = 'rgba(170,200,255,.35)'; bgc.lineWidth = 1.5; bgc.beginPath();
+    amb.items.forEach(o => { o.y += dt * (700 + o.s * 500); o.x -= dt * 140; if (o.y > VH) { o.y = -20; o.x = Math.random() * (VW + 200); } bgc.moveTo(o.x, o.y); bgc.lineTo(o.x - 5, o.y + 16 + o.s * 6); }); bgc.stroke();
+    amb.nextBolt -= dt; if (amb.nextBolt < 0) { amb.nextBolt = rand(3, 7); amb.flash = 1; amb.bolt = []; let y = 0, x = rand(VW * .1, VW * .9); while (y < VH * .75) { amb.bolt.push([x, y]); y += rand(25, 50); x += rand(-30, 30); } amb.boltT = 1; A.pulse(.3); }
+    if (amb.flash > .02) { bgc.fillStyle = `rgba(210,225,255,${amb.flash * .18})`; bgc.fillRect(0, 0, VW, VH); amb.flash *= .9; }
+    if (amb.boltT > .02 && amb.bolt) { bgc.strokeStyle = `rgba(255,255,255,${amb.boltT * .8})`; bgc.lineWidth = 3; bgc.beginPath(); amb.bolt.forEach(([x, y], i) => i ? bgc.lineTo(x, y) : bgc.moveTo(x, y)); bgc.stroke(); amb.boltT *= .85; }
+  } else if (w === 5) {
+    amb.items.forEach(o => { o.x += Math.sin(t * .7 + o.p) * 18 * dt; o.y += Math.cos(t * .5 + o.p * 2) * 14 * dt; if (o.y > VH + 20 || o.y < -20) o.y = Math.random() * VH; bgc.fillStyle = `rgba(255,200,90,${.2 + .6 * Math.abs(Math.sin(t * 1.6 + o.p))})`; bgc.shadowColor = '#FFC145'; bgc.shadowBlur = 10; bgc.beginPath(); bgc.arc(o.x, o.y, 2.5 + o.s, 0, 6.2832); bgc.fill(); bgc.shadowBlur = 0; });
+  } else if (w === 6) {
+    amb.items.forEach((o, i) => { o.x -= dt * (500 + o.s * 900); if (o.x < -240) { o.x = VW + Math.random() * 200; o.y = Math.random() * VH; } bgc.globalAlpha = .1 + o.s * .08; bgc.fillStyle = i % 2 ? c2 : '#fff'; bgc.fillRect(o.x, o.y, 90 + o.s * 140, 2 + o.s * 2); bgc.globalAlpha = 1; });
+  } else if (w === 7) {
+    for (let i = 0; i < 48; i++) { const hh = (Math.abs(Math.sin(t * 2.2 + i * .6)) * .5 + lv * 1.2) * VH * .22 + 12; bgc.globalAlpha = .16; bgc.fillStyle = i % 3 === 0 ? c2 : c1; bgc.fillRect(i * VW / 48, VH - hh, VW / 48 - 4, hh); bgc.globalAlpha = 1; }
+  }
+}
 let lastT = performance.now() / 1000;
 function masterLoop(ts) {
   const t = ts / 1000, dt = Math.min(.05, t - lastT); lastT = t;
   bgc.clearRect(0, 0, VW, VH); const lv = A.level; A.level *= .94;
-  skyStars.forEach(s => { s.y += dt * .004 * s.z; if (s.y > 1) s.y = 0; const a = .25 + .5 * Math.abs(Math.sin(t * s.z * 1.5 + s.p)); bgc.fillStyle = `rgba(190,210,255,${a})`; bgc.fillRect(s.x * VW, s.y * VH, s.z * 2.2, s.z * 2.2); });
+  if (![1, 6, 7].includes(curWorld)) skyStars.forEach(s => { s.y += dt * .004 * s.z; if (s.y > 1) s.y = 0; const a = .25 + .5 * Math.abs(Math.sin(t * s.z * 1.5 + s.p)); bgc.fillStyle = `rgba(190,210,255,${a})`; bgc.fillRect(s.x * VW, s.y * VH, s.z * 2.2, s.z * 2.2); });
+  ambient(t, dt, lv); if (!robotEl.classList.contains('talking')) robot.mouth(Math.min(1, lv * 1.4));
   [[C.cyan, 0], [C.pink, 1], [C.vio, 2]].forEach(([col, k]) => {
     bgc.beginPath(); bgc.lineWidth = 2.5; bgc.strokeStyle = col; bgc.globalAlpha = .16 + lv * .45;
     for (let x = 0; x <= VW; x += 8) { const y = VH - 36 - k * 26 + Math.sin(x * .008 * (k + 1) + t * (1 + k * .7)) * (8 + lv * 46); x ? bgc.lineTo(x, y) : bgc.moveTo(x, y); }
@@ -353,7 +422,7 @@ function masterLoop(ts) {
   FX.parts = FX.parts.filter(p => { p.t += dt; if (p.t >= p.life || p.y > VH + 30) return false; p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; fxc.globalAlpha = Math.min(1, (p.life - p.t) * 2); fxc.fillStyle = p.c;
     if (p.rect) { p.rot += p.vr * dt; fxc.save(); fxc.translate(p.x, p.y); fxc.rotate(p.rot); fxc.fillRect(-p.r, -p.r / 2, p.r * 2, p.r); fxc.restore(); } else { fxc.beginPath(); fxc.arc(p.x, p.y, p.r, 0, 6.2832); fxc.fill(); } return true; });
   fxc.globalAlpha = 1;
-  FX.texts = FX.texts.filter(x => { x.t += dt; if (x.t > 1.1) return false; const p = x.t / 1.1; fxc.globalAlpha = 1 - p * p; fxc.fillStyle = x.col; fxc.shadowColor = x.col; fxc.shadowBlur = 12; fxc.font = '400 26px "Londrina Solid", system-ui, sans-serif'; fxc.textAlign = 'center'; fxc.fillText(x.str, x.x, x.y - p * 50); return true; });
+  FX.texts = FX.texts.filter(x => { x.t += dt; if (x.t > 1.1) return false; const p = x.t / 1.1; fxc.globalAlpha = 1 - p * p; fxc.fillStyle = x.col; fxc.shadowColor = x.col; fxc.shadowBlur = 12; fxc.font = '400 30px "Jersey 15", system-ui, sans-serif'; fxc.textAlign = 'center'; fxc.fillText(x.str, x.x, x.y - p * 50); return true; });
   fxc.globalAlpha = 1; fxc.shadowBlur = 0;
   if (FX.shake > .01) { wrapEl.style.transform = `translate(${rand(-1, 1) * FX.shake * 14}px,${rand(-1, 1) * FX.shake * 14}px)`; FX.shake *= .88; } else if (wrapEl.style.transform) { wrapEl.style.transform = ''; FX.shake = 0; }
   requestAnimationFrame(masterLoop);
@@ -365,14 +434,20 @@ document.addEventListener('pointerdown', e => { FX.ring(e.clientX, e.clientY, hu
 const robotEl = $('#robot'), bubbleEl = $('#bubble'), bubbleText = $('#bubbleText'), replayBtn = $('#replayBtn'), robotBox = $('.robot-box');
 const robot = {
   _t: null,
-  mood(m, ms) { robotEl.classList.remove('happy', 'oops'); if (m) robotEl.classList.add(m); clearTimeout(this._t); if (m && ms !== 0) this._t = setTimeout(() => robotEl.classList.remove(m), ms || 2400); },
+  mood(m, ms) { robotEl.classList.remove('happy', 'oops', 'think', 'wow'); if (m) robotEl.classList.add(m); clearTimeout(this._t); if (m && ms !== 0) this._t = setTimeout(() => robotEl.classList.remove(m), ms || 2400); },
   talking(on) { robotEl.classList.toggle('talking', on); if (!on) robotEl.style.setProperty('--m', 1); },
   mouth(v) { robotEl.style.setProperty('--m', (1 + v * 2).toFixed(2)); },
   center() { const r = robotEl.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height * .4 }; },
   cheer() { this.mood('happy', 2600); const c = this.center(); FX.burst(c.x, c.y, [C.sun, C.pink, C.cyan, C.lime], 30, 300); FX.ring(c.x, c.y, C.sun, 110, .8, 4); if (gs) gs.fromTo(robotBox, { y: 0 }, { y: -22, duration: .16, repeat: 3, yoyo: true, ease: 'power2.out', clearProps: 'transform' }); },
+  glanceUntil: 0,
+  glance(x, y) { const c = this.center(), dx = x - c.x, dy = y - c.y, d = Math.hypot(dx, dy) || 1; this.glanceUntil = performance.now() + 1600; robotEl.style.setProperty('--ex', (dx / d * 6).toFixed(1) + 'px'); robotEl.style.setProperty('--ey', (dy / d * 6).toFixed(1) + 'px'); },
   oops() { this.mood('oops', 1600); if (gs) gs.fromTo(robotBox, { x: 0 }, { x: 8, duration: .06, repeat: 5, yoyo: true, clearProps: 'transform' }); }
 };
+let lastTrail = 0;
 document.addEventListener('pointermove', e => {
+  const nw = performance.now(); if (nw - lastTrail > 45) { lastTrail = nw; FX.parts.push({ x: e.clientX, y: e.clientY, vx: rand(-25, 25), vy: rand(-25, 25), life: .5, t: 0, c: C.cyan, r: rand(1.5, 3), g: 0 }); }
+  robotEl.style.setProperty('--tilt', clamp((e.clientX / VW - .3) * 14, -8, 8).toFixed(1) + 'deg');
+  if (nw < robot.glanceUntil) return;
   const c = robot.center(), dx = e.clientX - c.x, dy = e.clientY - c.y, d = Math.hypot(dx, dy) || 1, m = Math.min(6, d / 25);
   robotEl.style.setProperty('--ex', (dx / d * m).toFixed(1) + 'px'); robotEl.style.setProperty('--ey', (dy / d * m).toFixed(1) + 'px');
 });
@@ -392,20 +467,23 @@ const Kar = {
 const Voice = {
   seq: 0, done: null, chat: null, timers: [],
   stop() { this.timers.forEach(clearTimeout); this.timers = []; if (hasSpeech) { try { speechSynthesis.cancel(); } catch (e) {} } if (this.done) this.done(); },
-  chatter(quiet) { clearInterval(this.chat); const nt = [523, 587, 659, 784, 880, 988, 1175, 1319]; this.chat = setInterval(() => { robot.mouth(Math.random() * .9 + .1); if (Math.random() < .75) A.blip(nt[Math.floor(Math.random() * nt.length)], quiet ? .012 : .045); }, 115); },
+  gibber(text, quiet) {
+    clearInterval(this.chat); const chars = text.toLowerCase().replace(/\s+/g, ' ').split(''); let i = 0;
+    this.chat = setInterval(() => { if (i >= chars.length) i = 0; const ch = chars[i++]; if (ch === ' ' || /[.,!?:']/.test(ch)) { robot.mouth(.05); return; } const v = 'aeiou'.includes(ch), f = 360 + (ch.charCodeAt(0) % 19) * 40 + (v ? 130 : 0); robot.mouth(v ? 1 : .4); A.blip(f, quiet ? .014 : .05); }, 70);
+  },
   speak(text) {
     this.stop(); const tok = ++this.seq;
     return new Promise(resolve => {
       let fin = false; const est = Math.max(1200, text.length * 62);
       const done = () => { if (fin) return; fin = true; if (this.seq === tok) { clearInterval(this.chat); robot.talking(false); Kar.stop(); Kar.spans.forEach(s => s.classList.add('past')); this.done = null; } resolve(); };
-      this.done = done; robot.talking(true); this.chatter(hasSpeech && state.voice); Kar.run(state.voice ? est : Math.min(est, 1800));
+      this.done = done; robot.talking(true); this.gibber(text, hasSpeech && state.voice); Kar.run(state.voice ? est : Math.min(est, 1800));
       if (!state.voice) { this.timers.push(setTimeout(done, Math.min(est, 1800))); return; }
       if (!hasSpeech) { this.timers.push(setTimeout(done, est)); return; }
       this.timers.push(setTimeout(() => {
         try {
           const u = new SpeechSynthesisUtterance(text); if (voicePick) u.voice = voicePick; u.lang = 'en-US';
-          const robotic = voicePick && /zarvox|trinoids|fred|ralph|junior/i.test(voicePick.name); u.pitch = robotic ? 1.1 : 1.55; u.rate = .96;
-          u.onend = done; u.onerror = done; u.onboundary = ev => { if (this.seq === tok && ev.charIndex != null) Kar.at(ev.charIndex); };
+          const robotic = voicePick && /zarvox|trinoids|fred|ralph|junior/i.test(voicePick.name); u.pitch = robotic ? 1.1 : 1.6; u.rate = 1;
+          let started = false; u.onstart = () => { started = true; }; this.timers.push(setTimeout(() => { if (!started && this.seq === tok) this.gibber(text, false); }, 1500)); u.onend = done; u.onerror = done; u.onboundary = ev => { if (this.seq === tok && ev.charIndex != null) Kar.at(ev.charIndex); };
           speechSynthesis.speak(u);
         } catch (e) { this.timers.push(setTimeout(done, est)); }
       }, 70));
@@ -413,6 +491,23 @@ const Voice = {
     });
   }
 };
+
+const Chat = {
+  last: 0, idleT: null, lastAct: performance.now(), idx: 0, prevLine: '',
+  speaking() { return !!Voice.done; },
+  react(pool, gap) { const now = performance.now(); if (this.speaking() || now - this.last < (gap == null ? 7000 : gap)) return false; const l = Array.isArray(pool) ? pool[Math.floor(Math.random() * pool.length)] : pool; if (l === this.prevLine) return false; this.prevLine = l; this.last = now; say(l); return true; },
+  startIdle(hints) { clearInterval(this.idleT); this.idx = 0; this.lastAct = performance.now(); this.idleT = setInterval(() => { if (this.speaking() || !hints.length) return; const n = performance.now(); if (n - this.lastAct > 14000 && n - this.last > 11000) { this.last = n; robot.mood('think', 2500); say(hints[this.idx++ % hints.length]); } }, 3000); },
+  stopIdle() { clearInterval(this.idleT); }
+};
+document.addEventListener('pointerdown', () => { Chat.lastAct = performance.now(); });
+const FACTS = [null,
+  'Fun fact: a bee flaps its wings about 200 times every second, and that wiggle is why you hear it buzz!',
+  'Fun fact: opera singers can shatter a wine glass by singing its exact secret note, loud and steady.',
+  'Fun fact: bats squeak at over 100,000 hertz, way higher than any person can hear!',
+  'Fun fact: every 3 seconds between lightning and thunder means the storm is about 1 kilometer away.',
+  'Fun fact: a glass harp works like your bottles. Different amounts of water make different notes!',
+  'Fun fact: whales use sound to talk underwater, because sound travels about 4 times faster in water than in air.',
+  'Fun fact: every 10 decibels louder is 10 times more sound energy. A rock concert has about 100,000 times more than people talking!'];
 let lastLine = '';
 function say(text, mood) { lastLine = text; Kar.set(text); replayBtn.hidden = false; if (mood === 'happy') robot.mood('happy'); else if (mood) robot.mood(mood); return Voice.speak(text); }
 replayBtn.addEventListener('click', () => { A.ensure(); if (lastLine) { Kar.set(lastLine); Voice.speak(lastLine); } });
@@ -457,9 +552,10 @@ const stage = $('#stage');
 function shell(kicker, title, intro) {
   stage.innerHTML = ''; const body = h('div', { class: 'activity' });
   const next = h('button', { class: 'btn', type: 'button', disabled: true, onclick: () => go(state.step + 1) }, state.step === 7 ? 'Finish!' : 'Next mission');
-  stage.append(h('p', { class: 'kicker' }, kicker), h('h2', null, title)); if (intro) stage.append(h('p', { class: 'lead' }, intro)); stage.append(body, h('div', { class: 'nav' }, next));
-  if (gs) gs.from(stage.children, { y: 36, opacity: 0, scale: .96, duration: .6, stagger: .08, ease: 'back.out(1.5)', clearProps: 'transform,opacity' });
-  return { body, unlock() { if (!next.disabled) return; next.disabled = false; next.classList.add('ready'); A.chime(); const r = next.getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top, [C.cyan, C.lime], 20, 220); FX.ring(r.left + r.width / 2, r.top + 20, C.cyan, 100, .7, 3); } };
+  const h2 = h('h2', { 'aria-label': title }); title.split(' ').forEach((wd, wi) => { if (wi) h2.append(' '); const sp = h('span', { 'aria-hidden': 'true', style: 'display:inline-block;white-space:nowrap' }); [...wd].forEach(ch => sp.append(h('span', { class: 'ch' }, ch))); h2.append(sp); });
+  stage.append(h('p', { class: 'kicker' }, kicker), h2); if (intro) stage.append(h('p', { class: 'lead' }, intro)); stage.append(body, h('div', { class: 'nav' }, next));
+  if (gs) { const DIR = [{ y: 36 }, { x: -70, rotation: -2 }, { y: 60, scale: .92 }, { y: 30, rotation: 2.5, scale: .96 }, { x: 70, rotation: 2 }, { scaleY: .7, y: 50 }, { x: -50, skewX: 6 }, { y: -50 }, { scale: .8 }][state.step] || { y: 36 }; gs.from(stage.children, { ...DIR, opacity: 0, duration: .6, stagger: .08, ease: 'back.out(1.5)', clearProps: 'transform,opacity' }); gs.from(h2.querySelectorAll('.ch'), { y: -36, rotation: 'random(-25,25)', opacity: 0, duration: .7, stagger: .035, ease: 'bounce.out', delay: .2, clearProps: 'transform,opacity' }); }
+  return { body, unlock() { if (!next.disabled) return; next.disabled = false; next.classList.add('ready'); A.chime(); robot.cheer(); setTimeout(() => { try { next.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} }, 500); if (FACTS[state.step]) say('Mission complete! ' + FACTS[state.step] + ' Press the Next mission button!'); const r = next.getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top, [C.cyan, C.lime], 20, 220); FX.ring(r.left + r.width / 2, r.top + 20, C.cyan, 100, .7, 3); } };
 }
 function missionList(items) {
   const ul = h('ul', { class: 'missions' }), lis = items.map(t => h('li', null, t)); ul.append(...lis);
@@ -469,8 +565,9 @@ const TITLES = ['Hello', 'String jam', 'Shatter the glass', 'Wave surfer', 'Stor
 const dotsEl = $('#dots');
 function renderDots() { dotsEl.innerHTML = ''; TITLES.forEach((t, i) => { const b = h('button', { type: 'button', title: t, 'aria-label': `Mission ${i}: ${t}`, class: (i <= state.maxReached ? 'seen ' : '') + (i === state.step ? 'now' : '') }); if (i <= state.maxReached) b.addEventListener('click', () => go(i)); dotsEl.append(b); }); }
 function go(i) {
-  cleanups.forEach(f => { try { f(); } catch (e) {} }); cleanups = []; Voice.stop(); robot.mood(null); robotEl.classList.remove('dance'); A.muff(false);
+  cleanups.forEach(f => { try { f(); } catch (e) {} }); cleanups = []; Voice.stop(); Chat.stopIdle(); robot.mood(null); robotEl.classList.remove('dance'); A.muff(false);
   state.step = clamp(i, 0, STEPS.length - 1); state.maxReached = Math.max(state.maxReached, state.step); renderDots();
+  setWorld(state.step); if (gs) gs.fromTo(robotBox, { y: -50, rotation: -10 }, { y: 0, rotation: 0, duration: .9, ease: 'elastic.out(1,.5)', clearProps: 'transform' });
   FX.ring(VW / 2, VH / 2, C.cyan, Math.max(VW, VH) * .8, .9, 6); setTimeout(() => FX.ring(VW / 2, VH / 2, C.pink, Math.max(VW, VH) * .8, .9, 4), 120);
   if (state.step > 0 || state.powered) robotEl.classList.remove('off'); STEPS[state.step]();
   const top = $('.top'); if (top && top.getBoundingClientRect().top < -40) top.scrollIntoView({ block: 'start' });
@@ -485,10 +582,10 @@ function step0() {
   box.append(startBtn); sh.body.append(box);
   function buildPad() {
     const charge = h('div', { class: 'charge', role: 'progressbar', 'aria-label': 'Battery charge' }, h('i')), cv = h('canvas', { class: 'cv drag', style: 'height:230px', 'aria-label': 'Glowing floor tiles. Tap or slide across them to play notes.' });
-    box.append(h('p', { class: 'hint' }, 'Tap or slide across the glowing floor to play notes!'), cv, charge); const { ctx, size } = setupCanvas(cv);
+    box.append(h('p', { class: 'hint' }, 'Tap or slide across the glowing floor to play notes!'), cv, charge); Chat.startIdle(['Tap the glowing tiles to make notes.', 'Slide your finger across all the tiles to play a tune!']); const { ctx, size } = setupCanvas(cv);
     const freqs = [262, 294, 330, 392, 440, 523, 587, 659], hts = new Array(8).fill(0), cool = new Array(8).fill(0); let taps = 0, down = false, full = false;
     const hit = e => { const p = ptr(cv, e), i = clamp(Math.floor(p.x / size.w * 8), 0, 7), now = performance.now(); if (now - cool[i] < 140) return; cool[i] = now; hts[i] = 1; A.ensure(); A.tone(freqs[i], .4, { type: 'triangle', gain: .15 }); const c = toClient(cv, (i + .5) * size.w / 8, size.h * .6); FX.ring(c.x, c.y, hue(i * 42, 1), 80, .7, 4); FX.burst(c.x, c.y, hue(i * 42, 1), 8, 200); buzz(10);
-      if (!full) { taps++; charge.firstChild.style.width = Math.min(100, taps / 12 * 100) + '%'; if (taps >= 12) { full = true; charged(); } } };
+      if (!full) { taps++; charge.firstChild.style.width = Math.min(100, taps / 12 * 100) + '%'; if (taps === 2) Chat.react('Ooh, a note! Keep going!', 0); if (taps === 5) Chat.react('Nice rhythm! Slide your finger across for a whole tune.', 0); if (taps === 9) Chat.react('Almost charged! I can feel the energy zooming in!', 0); if (taps >= 12) { full = true; charged(); } } };
     cv.addEventListener('pointerdown', e => { down = true; cv.setPointerCapture(e.pointerId); hit(e); }); cv.addEventListener('pointermove', e => { if (down) hit(e); });
     cv.addEventListener('pointerup', () => { down = false; }); cv.addEventListener('pointercancel', () => { down = false; });
     loop(t => { const { w, h: H } = size; ctx.clearRect(0, 0, w, H); const tw = w / 8;
@@ -525,7 +622,7 @@ function step1() {
   const sy = i => size.h * (.15 + .23 * i), x0 = () => 30, x1 = () => size.w - 30;
   function pluck(s, pos, amp) { const k = clamp(Math.round(pos * N), 2, N - 2); for (let i = 0; i <= N; i++) s.y[i] = i <= k ? amp * i / k : amp * (N - i) / (N - k); s.v.fill(0); s.amp = Math.max(1, Math.abs(amp)); }
   function played(i, amp) {
-    const s = S[i]; A.pluck(s.f, .08 + .2 * Math.min(1, Math.abs(amp) / 40)); buzz(12); const c = toClient(cv, size.w / 2, sy(i)); FX.ring(c.x, c.y, s.col, 120 + Math.abs(amp) * 3, 1, 3);
+    const s = S[i]; A.pluck(s.f, .08 + .2 * Math.min(1, Math.abs(amp) / 40)); buzz(12); Chat.react(['Twang!', 'Wow, listen to that string sing!', 'Pull the string farther for a louder sound!', 'See the sound rings ripple out?', 'Thicker strings wiggle slower. Can you see it?'], 6000); const c = toClient(cv, size.w / 2, sy(i)); FX.ring(c.x, c.y, s.col, 120 + Math.abs(amp) * 3, 1, 3);
     if (!plucked.has(i)) { plucked.add(i); if (plucked.size === 4) ms.mark(0); }
     if (slowOn && !ms.done(2)) { ms.mark(2); say('See that? In slow motion the string wiggles back and forth. Wiggles make sound!'); }
     checkQuiz();
@@ -533,7 +630,7 @@ function step1() {
   function checkQuiz() { if (ms.all() && !quizzed) { quizzed = true; setTimeout(() => quiz(qHost, [
     { id: 'q1a', q: 'What makes the sound when you pluck a string?', o: ['The string wiggles back and forth. That is a vibration.', 'The string gets very hot', 'The string turns into light'], good: 'Yes! Vibrations make sound. The wiggling string pushes the air, and the air carries the wiggle to your ears.', hint: 'Look at the string again. What is it doing?' },
     { id: 'q1b', q: 'Which string wiggled the fastest and sounded the highest?', o: ['The thin string', 'The thick string', 'They were all the same'], good: 'You got it! Fast wiggles make high sounds. Slow wiggles make low sounds.', hint: 'Pluck them again. Which one blurs the fastest?' }], () => sh.unlock()), 1800); } }
-  slow.onclick = () => { slowOn = !slowOn; slow.textContent = 'Slow motion: ' + (slowOn ? 'ON' : 'OFF'); slow.setAttribute('aria-pressed', slowOn); A.ensure(); A.tone(slowOn ? 200 : 600, .25, { slide: slowOn ? 100 : 900, type: 'sawtooth', gain: .05 }); };
+  slow.onclick = () => { slowOn = !slowOn; Chat.react(slowOn ? 'Slow motion on! Now pluck a string and watch it wiggle.' : 'Back to normal speed!', 0); slow.textContent = 'Slow motion: ' + (slowOn ? 'ON' : 'OFF'); slow.setAttribute('aria-pressed', slowOn); A.ensure(); A.tone(slowOn ? 200 : 600, .25, { slide: slowOn ? 100 : 900, type: 'sawtooth', gain: .05 }); };
   cv.addEventListener('pointerdown', e => {
     A.ensure(); const p = ptr(cv, e); cv.setPointerCapture(e.pointerId); prev = p; crossed = new Set(); let best = -1, bd = 1e9; S.forEach((s, i) => { const d = Math.abs(p.y - sy(i)); if (d < bd) { bd = d; best = i; } });
     if (bd < 26) { active = best; S[best].drag = clamp(p.y - sy(best), -48, 48); S[best].dx = clamp((p.x - x0()) / (x1() - x0()), .08, .92); } else active = -1;
@@ -559,13 +656,13 @@ function step1() {
       if (s.drag !== null) { const px = x0() + (x1() - x0()) * s.dx; ctx.moveTo(x0(), y0); ctx.lineTo(px, y0 + s.drag); ctx.lineTo(x1(), y0); }
       else for (let k = 0; k <= N; k++) { const x = x0() + (x1() - x0()) * k / N, y = y0 + s.y[k]; k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
       ctx.stroke(); ctx.shadowBlur = 0; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x0(), y0, 6, 0, 6.2832); ctx.arc(x1(), y0, 6, 0, 6.2832); ctx.fill();
-      ctx.fillStyle = C.muted; ctx.font = '800 12px Nunito, system-ui, sans-serif'; ctx.textAlign = 'left'; ctx.fillText(`${s.name} · ${s.f} Hz`, x0() + 4, y0 - 24);
+      ctx.fillStyle = C.muted; ctx.font = '400 18px "Jersey 15", system-ui, sans-serif'; ctx.textAlign = 'left'; ctx.fillText(`${s.name} · ${s.f} Hz`, x0() + 4, y0 - 24);
       if (amp > 3) { ctx.textAlign = 'right'; ctx.fillStyle = s.col; ctx.fillText(`${s.f} wiggles every second!`, x1() - 4, y0 - 24); if (t - s.lastRing > .3 && s.drag === null) { s.lastRing = t; const c = toClient(cv, w / 2, y0); FX.ring(c.x, c.y, s.col, 60 + amp * 4, .8, 2); } }
     });
-    if (slowOn) { ctx.fillStyle = C.pink; ctx.font = '400 22px "Londrina Solid", system-ui'; ctx.textAlign = 'center'; ctx.fillText('SLOW MOTION', w / 2, H - 10); }
-    if (!plucked.size) { ctx.fillStyle = C.muted; ctx.font = '800 14px Nunito, system-ui'; ctx.textAlign = 'center'; ctx.fillText('Drag a string and let go!', w / 2, H - 10); }
+    if (slowOn) { ctx.fillStyle = C.pink; ctx.font = '400 26px "Jersey 15", system-ui'; ctx.textAlign = 'center'; ctx.fillText('SLOW MOTION', w / 2, H - 10); }
+    if (!plucked.size) { ctx.fillStyle = C.muted; ctx.font = '400 18px "Jersey 15", system-ui'; ctx.textAlign = 'center'; ctx.fillText('Drag a string and let go!', w / 2, H - 10); }
   });
-  say('Mission one! Sound starts with a wiggle. Drag a string and let go. Then swipe across all four!');
+  say('Mission one! Every sound starts with a wiggle. Drag a string and let go to pluck it. Then swipe across all four strings like a guitar!'); Chat.startIdle(['Drag a string and let go to pluck it.', 'Try swiping across all four strings at once!', 'Press the slow motion button to see the wiggles.']);
 }
 
 /* =====================================================
@@ -587,7 +684,7 @@ function step2() {
   let cur = mk(), prv = mk(), nxt = mk(); const damp = new Float32Array(GW * GH);
   for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) { let s = 1; const ex = x - (GW - 16); if (ex > 0) s -= .1 * (ex / 16) ** 2; if (y < 6) s -= .1 * ((6 - y) / 6) ** 2; if (y > GH - 7) s -= .1 * ((y - (GH - 7)) / 7) ** 2; damp[y * GW + x] = .9992 * s; }
   const off = document.createElement('canvas'); off.width = GW; off.height = GH; const octx = off.getContext('2d'), img = octx.createImageData(GW, GH);
-  let theta = 0, f0 = Math.round(rand(330, 680)), stress = 0, broken = false, shards = [], flash = 0, drone = null, down = false, hintT = null, quizzed = false, f = 300;
+  let lastLbl = '', theta = 0, f0 = Math.round(rand(330, 680)), stress = 0, broken = false, shards = [], flash = 0, drone = null, down = false, hintT = null, quizzed = false, f = 300;
   window.SoundLab.dbg.f0 = () => f0;
   const upd = () => { f = +pitch.value; pitchO.textContent = f + ' Hz'; pwrO.textContent = pwr.value + '%'; if (drone) drone.set(f, +pwr.value / 100 * .16); };
   pitch.addEventListener('input', upd); pwr.addEventListener('input', upd); upd();
@@ -619,7 +716,8 @@ function step2() {
     octx.putImageData(img, 0, 0); ctx.imageSmoothingEnabled = true; ctx.drawImage(off, 0, 0, size.w, size.h);
     const diff = Math.abs(f - f0), close = Math.max(0, 1 - diff / (.22 * f0));
     if (!broken) { if (diff <= .025 * f0) stress += dt * (+pwr.value / 100) * .5; else stress -= dt * .5; stress = clamp(stress, 0, 1); if (stress >= 1) shatter(); }
-    bar.firstChild.style.width = (broken ? 100 : close * 100) + '%'; const lbl = broken ? 'SHATTERED!' : close < .15 ? 'Ice cold' : close < .4 ? 'Cold' : close < .65 ? 'Warm' : close < .9 ? 'Hot!' : 'BOILING!!'; hotLbl.textContent = lbl; hotLbl.style.color = broken ? C.pink : `hsl(${220 - close * 220},100%,65%)`;
+    bar.firstChild.style.width = (broken ? 100 : close * 100) + '%'; const lbl = broken ? 'SHATTERED!' : close < .15 ? 'Ice cold' : close < .4 ? 'Cold' : close < .65 ? 'Warm' : close < .9 ? 'Hot!' : 'BOILING!!'; if (lbl !== lastLbl) { lastLbl = lbl; if (lbl === 'Warm') Chat.react('Getting warmer…', 2500); else if (lbl === 'Hot!') Chat.react('Hot! Hold on, the glass is starting to wobble!', 2500); else if (lbl === 'BOILING!!') Chat.react('BOILING! Hold that pitch steady!', 2500); }
+    hotLbl.textContent = lbl; hotLbl.style.color = broken ? C.pink : `hsl(${220 - close * 220},100%,65%)`;
     const gx = size.w - 70, gy = size.h / 2 + 5;
     if (!broken) {
       ctx.save(); ctx.translate(gx, gy); const wob = 1 + .09 * stress * Math.sin(t * 55); ctx.scale(wob, 1 / (1 + (wob - 1) * .5)); const col = `hsl(${220 - close * 220},100%,65%)`;
@@ -631,9 +729,9 @@ function step2() {
     }
     shards = shards.filter(s => { s.vy += 700 * dt; s.x += s.vx * dt; s.y += s.vy * dt; s.r += s.vr * dt; if (s.y > size.h + 20) return false; ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(s.r); ctx.fillStyle = 'rgba(160,240,255,.75)'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(-s.s, s.s / 2); ctx.lineTo(s.s, 0); ctx.lineTo(-s.s / 3, -s.s); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); return true; });
     if (flash > .01) { ctx.fillStyle = `rgba(255,255,255,${flash * .7})`; ctx.fillRect(0, 0, size.w, size.h); flash *= .9; }
-    ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.font = '800 12px Nunito, system-ui'; ctx.textAlign = 'left'; ctx.fillText('speaker', 8, size.h - 8);
+    ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.font = '400 18px "Jersey 15", system-ui'; ctx.textAlign = 'left'; ctx.fillText('speaker', 8, size.h - 8);
   });
-  say('Welcome to the Wave Lab! Drag your finger in the water to make waves. Then find the secret note that shatters the glass!');
+  say('Welcome to the Wave Lab! This tank shows sound waves moving through water. Drag your finger in it to splash. Then find the secret note that shatters the glass!'); Chat.startIdle(['Slide the pitch slowly and watch the glass glow.', 'Warmer colors mean you are closer to the secret note.', 'Use the plus and minus buttons for tiny steps.']);
 }
 
 /* =====================================================
@@ -649,7 +747,7 @@ function step3() {
   const tg = [{ fx: .08, v: .25, name: 'Deep and quiet' }, { fx: .93, v: .25, name: 'Squeaky and quiet' }, { fx: .5, v: .9, name: 'Middle and LOUD' }, { fx: .85, v: .92, name: 'Squeaky and LOUD' }].map(o => ({ ...o, prog: 0, got: false }));
   window.SoundLab.dbg.tg = tg;
   const fOf = x => F0 * Math.pow(F1 / F0, clamp((x - PAD) / (size.w - 2 * PAD), 0, 1)), vOf = y => clamp(1 - (y - PAD) / (size.h - 2 * PAD), 0, 1);
-  let pressed = false, pos = { x: size.w / 2, y: size.h / 2 }, th = null, parts = [], quizzed = false, lastReal = performance.now();
+  let lastBand = -1, pressed = false, pos = { x: size.w / 2, y: size.h / 2 }, th = null, parts = [], quizzed = false, lastReal = performance.now();
   const upd = e => { pos = ptr(cv, e); if (th) th.set(fOf(pos.x), vOf(pos.y)); };
   cv.addEventListener('pointerdown', e => { A.ensure(); cv.setPointerCapture(e.pointerId); pressed = true; th = A.theremin(); upd(e); });
   cv.addEventListener('pointermove', e => { if (pressed) upd(e); });
@@ -658,23 +756,24 @@ function step3() {
     const { w, h: H } = size, f = fOf(pos.x), v = vOf(pos.y), hh = f / F1 * 300 + 160, nowR = performance.now(), rdt = Math.min(.3, (nowR - lastReal) / 1000); lastReal = nowR; ctx.clearRect(0, 0, w, H);
     const g = ctx.createLinearGradient(0, 0, w, 0); g.addColorStop(0, 'rgba(58,60,255,.35)'); g.addColorStop(.5, 'rgba(154,107,255,.2)'); g.addColorStop(1, 'rgba(255,61,168,.35)'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, H);
     ctx.strokeStyle = 'rgba(255,255,255,.08)'; ctx.lineWidth = 1; for (let i = 1; i < 8; i++) { ctx.beginPath(); ctx.moveTo(w * i / 8, 0); ctx.lineTo(w * i / 8, H); ctx.stroke(); }
-    ctx.fillStyle = C.muted; ctx.font = '800 12px Nunito, system-ui'; ctx.textAlign = 'left'; ctx.fillText('LOW PITCH', 10, H - 8); ctx.textAlign = 'right'; ctx.fillText('HIGH PITCH', w - 10, H - 8); ctx.textAlign = 'left'; ctx.fillText('LOUD', 10, 16); ctx.fillText('quiet', 10, H - 24);
+    ctx.fillStyle = C.muted; ctx.font = '400 18px "Jersey 15", system-ui'; ctx.textAlign = 'left'; ctx.fillText('LOW PITCH', 10, H - 8); ctx.textAlign = 'right'; ctx.fillText('HIGH PITCH', w - 10, H - 8); ctx.textAlign = 'left'; ctx.fillText('LOUD', 10, 16); ctx.fillText('quiet', 10, H - 24);
     const lam = 36000 / f, A_ = (pressed ? v : .25) * (H * .3), c = hue(hh % 360, 1);
     ctx.strokeStyle = c; ctx.shadowColor = c; ctx.shadowBlur = 16; ctx.lineWidth = 5; ctx.beginPath(); for (let x = 0; x <= w; x += 3) { const y = H / 2 + A_ * Math.sin(2 * Math.PI * x / lam - t * 7); x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); ctx.shadowBlur = 0;
     tg.forEach(o => {
       const tx = PAD + o.fx * (w - 2 * PAD), ty = PAD + (1 - o.v) * (H - 2 * PAD), r = 30 + Math.sin(t * 4 + o.fx * 9) * 3;
-      if (o.got) { ctx.fillStyle = 'rgba(184,255,61,.18)'; ctx.beginPath(); ctx.arc(tx, ty, 22, 0, 6.2832); ctx.fill(); ctx.fillStyle = C.lime; ctx.font = '400 20px "Londrina Solid"'; ctx.textAlign = 'center'; ctx.fillText('✓', tx, ty + 7); return; }
+      if (o.got) { ctx.fillStyle = 'rgba(184,255,61,.18)'; ctx.beginPath(); ctx.arc(tx, ty, 22, 0, 6.2832); ctx.fill(); ctx.fillStyle = C.lime; ctx.font = '400 24px "Jersey 15"'; ctx.textAlign = 'center'; ctx.fillText('✓', tx, ty + 7); return; }
       const inside = pressed && Math.hypot(pos.x - tx, pos.y - ty) < r; o.prog = clamp(o.prog + (inside ? rdt / .6 : -rdt * 2), 0, 1);
       ctx.shadowColor = C.sun; ctx.shadowBlur = 20; ctx.strokeStyle = C.sun; ctx.lineWidth = 3; ctx.setLineDash([6, 6]); ctx.beginPath(); ctx.arc(tx, ty, r, 0, 6.2832); ctx.stroke(); ctx.setLineDash([]); ctx.shadowBlur = 0;
-      ctx.fillStyle = `rgba(255,210,63,${.25 + o.prog * .6})`; ctx.beginPath(); ctx.arc(tx, ty, r * (.4 + o.prog * .6), 0, 6.2832); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = '800 11px Nunito'; ctx.textAlign = 'center'; ctx.fillText(o.name, tx, ty + r + 14);
+      ctx.fillStyle = `rgba(255,210,63,${.25 + o.prog * .6})`; ctx.beginPath(); ctx.arc(tx, ty, r * (.4 + o.prog * .6), 0, 6.2832); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = '400 18px "Jersey 15"'; ctx.textAlign = 'center'; ctx.fillText(o.name, tx, ty + r + 14);
       if (o.prog >= 1) { o.got = true; const i = tg.indexOf(o), cc = toClient(cv, tx, ty); FX.burst(cc.x, cc.y, [C.sun, C.lime, C.pink], 30, 320); FX.ring(cc.x, cc.y, C.sun, 120, .8, 4); ms.mark(i); buzz(40); say(['Deep and quiet. A sleepy bear!', 'Squeaky and quiet. A tiny mouse!', 'Loud middle note!', 'Squeaky AND loud! Ouch, my ears!'][i]); if (ms.all() && !quizzed) { quizzed = true; setTimeout(() => quiz(qHost, [{ id: 'q3', q: 'When the pitch goes UP, what happens to the wavelength (the space from one wave top to the next)?', o: ['It gets shorter', 'It gets longer', 'It stays the same'], good: 'Yes! Higher pitch means shorter waves. Look at the wavelength number: 150 Hz is over 2 meters long, and 1,200 Hz is only 0.29 meters.', hint: 'Slide to the right and watch how close the wave tops get.' }], () => sh.unlock()), 1600); } }
     });
     if (pressed && Math.random() < .8) { const k = toClient(cv, pos.x, pos.y); for (let i = 0; i < 2; i++) parts.push({ x: pos.x, y: pos.y, vx: rand(-90, 90), vy: rand(-90, 90), life: 0, c }); }
     parts = parts.filter(p => { p.life += dt; if (p.life > .7) return false; p.x += p.vx * dt; p.y += p.vy * dt; ctx.globalAlpha = 1 - p.life / .7; ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, 4 * (1 - p.life), 0, 6.2832); ctx.fill(); ctx.globalAlpha = 1; return true; });
     if (pressed) { ctx.fillStyle = '#fff'; ctx.shadowColor = c; ctx.shadowBlur = 24; ctx.beginPath(); ctx.arc(pos.x, pos.y, 12, 0, 6.2832); ctx.fill(); ctx.shadowBlur = 0; }
+    if (pressed) { const bd = f < 250 ? 0 : f < 500 ? 1 : f < 800 ? 2 : 3; if (bd !== lastBand) { lastBand = bd; Chat.react([['Low and rumbly!', 'Deep notes, like a big drum!'], ['Middle notes. Nice and smooth!', 'This is how most voices sound.'], ['Getting squeaky!', 'Higher and higher!'], ['Whoa, super high!', 'Only the smallest animals squeak like this!']][bd], 3500); } } else lastBand = -1;
     rHz.textContent = pressed ? `Pitch: ${Math.round(f)} Hz (${noteName(f)})` : 'Pitch: press the pad'; rLam.textContent = pressed ? `Wavelength: ${(343 / f).toFixed(2)} m` : ''; rVol.textContent = pressed ? `Volume: ${Math.round(v * 100)}%` : '';
   });
-  say('Wave surfer! Press the pad and slide. Left and right is pitch. Up and down is volume. Catch the four golden notes!');
+  say('Wave surfer! Press the pad and slide your finger. Left and right changes the pitch. Up and down changes the volume. Hold on each golden note to catch it!'); Chat.startIdle(['Press and hold the pad, then slide around.', 'The golden circles are targets. Hold your finger inside one.', 'Slide up for louder, down for quieter.']);
 }
 
 /* =====================================================
@@ -696,8 +795,8 @@ function step4() {
   const makeBolt = sx => { const pts = [[sx + rand(-10, 10), 14]]; let x = pts[0][0], y = 14; while (y < ground()) { y += rand(18, 34); x += rand(-22, 22); pts.push([x, Math.min(y, ground())]); } return pts; };
   const mStr = () => `${(+mSl.value).toLocaleString('en-US')} m`; mSl.addEventListener('input', () => { mOut.textContent = mStr(); A.tone(300 + mSl.value / 4, .06, { gain: .05 }); });
   plus.onclick = () => { mSl.value = clamp(+mSl.value + 343, 0, +mSl.max); mSl.dispatchEvent(new Event('input')); }; minus.onclick = () => { mSl.value = clamp(+mSl.value - 343, 0, +mSl.max); mSl.dispatchEvent(new Event('input')); };
-  function strike(real) { bolt = makeBolt(me() - D * ppm()); boltA = 1; flash = 1; A.zap(); FX.shakeIt(.15); if (real) { phase = 'run'; tFlash = performance.now(); boomed = false; hearBtn.disabled = false; status.textContent = 'FLASH! The stopwatch is running. Listen for the boom!'; timers.push(setTimeout(() => { A.boom(); FX.shakeIt(.7); boomed = true; }, T * 1000)); } }
-  startBtn.onclick = () => { A.ensure(); phase = 'wait'; startBtn.disabled = true; anotherBtn.hidden = true; place.hidden = true; showRuler = false; ringT = -1; clock.textContent = '0.0 s'; status.textContent = 'Watch the sky…'; T = [1, 2, 3, 4][Math.floor(Math.random() * 4)]; D = T * 343; timers.push(setTimeout(() => strike(true), rand(1500, 2800))); };
+  function strike(real) { bolt = makeBolt(me() - D * ppm()); boltA = 1; flash = 1; A.zap(); FX.shakeIt(.15); if (real) { phase = 'run'; tFlash = performance.now(); boomed = false; hearBtn.disabled = false; status.textContent = 'FLASH! The stopwatch is running. Listen for the boom!'; say('Flash! Now listen for the boom. Try counting one Mississippi, two Mississippi, like a real storm chaser!'); timers.push(setTimeout(() => { A.boom(); FX.shakeIt(.7); boomed = true; }, T * 1000)); } }
+  startBtn.onclick = () => { A.ensure(); say('Here comes the storm! Watch the sky and get ready.'); phase = 'wait'; startBtn.disabled = true; anotherBtn.hidden = true; place.hidden = true; showRuler = false; ringT = -1; clock.textContent = '0.0 s'; status.textContent = 'Watch the sky…'; T = [1, 2, 3, 4][Math.floor(Math.random() * 4)]; D = T * 343; timers.push(setTimeout(() => strike(true), rand(1500, 2800))); };
   const press = () => {
     if (phase !== 'run') return; const el = (performance.now() - tFlash) / 1000;
     if (el < T - .03) { status.textContent = 'Too soon! Wait until you really hear the boom.'; cv.classList.add('shake'); setTimeout(() => cv.classList.remove('shake'), 420); A.oops(); robot.oops(); say('Too soon! Wait for the boom.'); return; }
@@ -718,16 +817,16 @@ function step4() {
     clouds.forEach(c => { c.x = (c.x + c.s * dt) % 1.3; const cx = c.x * w - 80; ctx.fillStyle = 'rgba(70,82,150,.8)'; [[0, 0, 1], [.8, .15, .8], [-.7, .2, .7], [.1, .3, .9]].forEach(([dx, dy, k]) => { ctx.beginPath(); ctx.arc(cx + dx * c.r, c.y * H + c.r * .5 + dy * c.r, c.r * k, 0, 6.2832); ctx.fill(); }); });
     ctx.fillStyle = '#0B1033'; ctx.beginPath(); ctx.moveTo(0, ground()); for (let x = 0; x <= w; x += 20) ctx.lineTo(x, ground() - 14 - Math.sin(x * .02) * 10); ctx.lineTo(w, H); ctx.lineTo(0, H); ctx.fill(); ctx.fillRect(0, ground(), w, H - ground());
     ctx.strokeStyle = 'rgba(150,180,255,.5)'; ctx.lineWidth = 1.5; ctx.beginPath(); drops.forEach(d => { d.y += dt * 1.6 * d.s; d.x -= dt * .25 * d.s; if (d.y > 1) { d.y = 0; d.x = Math.random() * 1.2; } const x = d.x * w, y = d.y * H; ctx.moveTo(x, y); ctx.lineTo(x - 4, y + 12); }); ctx.stroke();
-    if (showRuler) { ctx.fillStyle = C.cyan; ctx.font = '800 11px Nunito'; ctx.textAlign = 'center'; for (let m = 0; m <= 1500; m += 250) { const x = me() - m * ppm(); ctx.fillRect(x - 1, ground() + 4, 2, 10); ctx.fillText(m + ' m', x, ground() + 28); } ctx.fillRect(me() - 1500 * ppm(), ground() + 4, 1500 * ppm(), 2); }
+    if (showRuler) { ctx.fillStyle = C.cyan; ctx.font = '400 18px "Jersey 15"'; ctx.textAlign = 'center'; for (let m = 0; m <= 1500; m += 250) { const x = me() - m * ppm(); ctx.fillRect(x - 1, ground() + 4, 2, 10); ctx.fillText(m + ' m', x, ground() + 28); } ctx.fillRect(me() - 1500 * ppm(), ground() + 4, 1500 * ppm(), 2); }
     if (phase === 'measured') { const x = Math.max(8, me() - +mSl.value * ppm()); ctx.strokeStyle = C.sun; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, ground() - 56); ctx.lineTo(x, ground() + 6); ctx.stroke(); ctx.fillStyle = C.sun; ctx.beginPath(); ctx.moveTo(x, ground() - 56); ctx.lineTo(x + 30, ground() - 46); ctx.lineTo(x, ground() - 36); ctx.fill(); }
     if (boltA > .01) { ctx.strokeStyle = `rgba(255,255,255,${boltA})`; ctx.shadowColor = C.cyan; ctx.shadowBlur = 24; ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.beginPath(); bolt.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); ctx.shadowBlur = 0; boltA *= .93; }
     if (ringT >= 0) { ringT += dt; const r = 343 * ppm() * ringT, sx = me() - D * ppm(); ctx.strokeStyle = C.cyan; ctx.lineWidth = 4; ctx.shadowColor = C.cyan; ctx.shadowBlur = 14; ctx.beginPath(); ctx.arc(sx, ground(), r, Math.PI, 2 * Math.PI); ctx.stroke(); ctx.shadowBlur = 0; if (sx + r >= me()) { if (ringT < T + .5) { A.boom(); FX.shakeIt(.6); } ringT = -2; setTimeout(() => { ringT = -1; }, 10); } }
     const hx = me(); ctx.fillStyle = C.sun; ctx.fillRect(hx - 22, ground() - 34, 44, 34); ctx.fillStyle = C.pink; ctx.beginPath(); ctx.moveTo(hx - 30, ground() - 33); ctx.lineTo(hx, ground() - 60); ctx.lineTo(hx + 30, ground() - 33); ctx.fill(); ctx.fillStyle = '#0B1033'; ctx.fillRect(hx - 6, ground() - 20, 12, 20);
-    ctx.fillStyle = '#fff'; ctx.font = '800 12px Nunito'; ctx.textAlign = 'center'; ctx.fillText('YOU', hx, ground() + 16 - (showRuler ? 0 : 0));
+    ctx.fillStyle = '#fff'; ctx.font = '400 18px "Jersey 15"'; ctx.textAlign = 'center'; ctx.fillText('YOU', hx, ground() + 16 - (showRuler ? 0 : 0));
     if (flash > .01) { ctx.fillStyle = `rgba(255,255,255,${flash * .85})`; ctx.fillRect(0, 0, w, H); flash *= .9; }
     if (phase === 'run') clock.textContent = ((performance.now() - tFlash) / 1000).toFixed(1) + ' s';
   });
-  say('Storm chaser! Press start. When the lightning flashes, the stopwatch runs. Press the big button when you hear the boom!');
+  say('Storm chaser! Light is super fast, but sound is slow. Press start. When lightning flashes, the stopwatch runs. Press the big button the moment you hear the boom!'); Chat.startIdle(['Press the boom button only when you really hear thunder.', 'Sound travels 343 meters every second. Use the plus button to add 343 for each second.', 'Multiply the seconds by 343 to get the distance.']);
 }
 
 /* =====================================================
@@ -744,13 +843,13 @@ function step5() {
   const sl = targets.map((_, i) => { const s = h('input', { type: 'range', min: 0, max: 85, value: 40, id: 'water' + i, 'aria-label': `Water in bottle ${i + 1}, aim for ${names[i]}` }); s.addEventListener('input', () => { if (!locked[i] && mode === 'tune') { water[i] = +s.value / 100; slosh[i] = 4; check(i); } }); fine.append(s); return s; });
   const bw = () => Math.min(86, size.w / 5 - 14), cx = i => size.w * (i + .5) / 5;
   function check(i) {
-    if (locked[i]) return; if (Math.abs(freq(i) / targets[i] - 1) <= .03) { locked[i] = true; water[i] = tw[i]; sl[i].value = Math.round(tw[i] * 100); sl[i].disabled = true; A.chime(); const c = toClient(cv, cx(i), BOT - tw[i] * HIN); FX.burst(c.x, c.y, [C.lime, C.cyan], 26, 260); FX.ring(c.x, c.y, C.lime, 90, .7, 4); buzz(30); const n = locked.filter(Boolean).length; info.textContent = `Tuned: ${n} of 5`; if (n === 5) allTuned(); }
+    if (locked[i]) return; if (Math.abs(freq(i) / targets[i] - 1) <= .03) { locked[i] = true; water[i] = tw[i]; sl[i].value = Math.round(tw[i] * 100); sl[i].disabled = true; A.chime(); say(`${names[i]} is in tune!`); const c = toClient(cv, cx(i), BOT - tw[i] * HIN); FX.burst(c.x, c.y, [C.lime, C.cyan], 26, 260); FX.ring(c.x, c.y, C.lime, 90, .7, 4); buzz(30); const n = locked.filter(Boolean).length; info.textContent = `Tuned: ${n} of 5`; if (n === 5) allTuned(); }
   }
   function allTuned() {
     info.textContent = 'All 5 bottles are in tune!'; robot.cheer(); say('All five bottles are in tune! More water means less air inside, so the note goes up.');
     if (!quizzed) { quizzed = true; setTimeout(() => quiz(qHost, [{ id: 'q5', q: 'You add more water to a bottle. What happens to the pitch when you blow across it?', o: ['It goes higher, because the air inside gets shorter', 'It goes lower, because the bottle is heavier', 'It stays exactly the same'], good: 'Yes! A shorter column of air vibrates faster, and faster vibrations make a higher sound.', hint: 'Look at the bottles. The more water, the shorter the air. What did the notes do?' }], () => { playBtn.hidden = false; if (gs) gs.from(playBtn, { scale: .4, opacity: 0, duration: .5, ease: 'back.out(3)' }); say('Now you have a real instrument! Press play and tap the bottles when the notes reach the line.'); }), 1800); }
   }
-  function blowAt(i) { A.ensure(); A.blow(freq(i)); slosh[i] = 5; const c = toClient(cv, cx(i), TOP - 8); FX.ring(c.x, c.y, LANE[i], 90, .8, 3); FX.ring(c.x, c.y, LANE[i], 50, .5, 2); buzz(15); }
+  function blowAt(i) { A.ensure(); A.blow(freq(i)); if (mode === 'tune') Chat.react(['Toot!', 'Listen to that bottle sing!', 'More water means a higher note.', 'Less water means a lower note.'], 6000); slosh[i] = 5; const c = toClient(cv, cx(i), TOP - 8); FX.ring(c.x, c.y, LANE[i], 90, .8, 3); FX.ring(c.x, c.y, LANE[i], 50, .5, 2); buzz(15); }
   cv.addEventListener('pointerdown', e => { const p = ptr(cv, e), i = clamp(Math.floor(p.x / (size.w / 5)), 0, 4); cv.setPointerCapture(e.pointerId); down = { i, y0: p.y, moved: false }; if (mode === 'song') hitLane(i); });
   cv.addEventListener('pointermove', e => { if (!down || mode !== 'tune') return; const p = ptr(cv, e); if (Math.abs(p.y - down.y0) > 6) down.moved = true; if (down.moved && !locked[down.i]) { const nw = clamp((BOT - p.y) / HIN, 0, .85); if (nw > water[down.i] + .004) for (let k = 0; k < 2; k++) bubbles.push({ x: cx(down.i) + rand(-10, 10), y: BOT - 6, v: rand(40, 90), i: down.i }); water[down.i] = nw; sl[down.i].value = Math.round(nw * 100); slosh[down.i] = 3; check(down.i); } });
   const up = () => { if (down && !down.moved && mode === 'tune') blowAt(down.i); down = null; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
@@ -759,7 +858,7 @@ function step5() {
   function hitLane(i) {
     if (!song || song.over) return; const now = performance.now() / 1000; let best = null; song.notes.forEach(n => { if (n.lane === i && !n.hit && !n.miss && Math.abs(n.t - now) < .32 && (!best || Math.abs(n.t - now) < Math.abs(best.t - now))) best = n; });
     blowAt(i); const c = toClient(cv, cx(i), 150);
-    if (best) { best.hit = true; song.hits++; song.combo++; song.best = Math.max(song.best, song.combo); const d = Math.abs(best.t - now), perfect = d < .11; song.score += perfect ? 100 : 50; FX.burst(c.x, c.y, [LANE[i], '#fff'], perfect ? 22 : 12, 260); FX.text(c.x, c.y - 10, perfect ? 'PERFECT!' : 'Good', perfect ? C.sun : C.cyan); }
+    if (best) { best.hit = true; song.hits++; song.combo++; song.best = Math.max(song.best, song.combo); if (song.combo === 4 || song.combo === 8 || song.combo === 12) { say(`Combo times ${song.combo}! You are on fire!`); robot.cheer(); } const d = Math.abs(best.t - now), perfect = d < .11; song.score += perfect ? 100 : 50; FX.burst(c.x, c.y, [LANE[i], '#fff'], perfect ? 22 : 12, 260); FX.text(c.x, c.y - 10, perfect ? 'PERFECT!' : 'Good', perfect ? C.sun : C.cyan); }
     else { song.combo = 0; FX.text(c.x, c.y, 'miss', C.bad); }
   }
   playBtn.onclick = startSong; retry.onclick = () => { mode = 'song'; startSong(); };
@@ -771,21 +870,21 @@ function step5() {
       for (let i = 0; i < 5; i++) { ctx.fillStyle = 'rgba(255,255,255,.03)'; ctx.fillRect(cx(i) - bw() / 2, 0, bw(), 160); }
       ctx.strokeStyle = C.cyan; ctx.shadowColor = C.cyan; ctx.shadowBlur = 16; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, 150); ctx.lineTo(w, 150); ctx.stroke(); ctx.shadowBlur = 0;
       song.notes.forEach(n => { if (n.hit) return; const y = 150 - (n.t - now) / 1.5 * 150; if (!n.miss && now > n.t + .32) { n.miss = true; song.combo = 0; const c = toClient(cv, cx(n.lane), 150); FX.text(c.x, c.y, 'miss', C.bad); } if (y < -20 || y > 190) return; ctx.globalAlpha = n.miss ? .3 : 1; ctx.fillStyle = LANE[n.lane]; ctx.shadowColor = LANE[n.lane]; ctx.shadowBlur = 14; rr(ctx, cx(n.lane) - bw() * .35, y - 11, bw() * .7, 22, 10); ctx.fill(); ctx.shadowBlur = 0; ctx.globalAlpha = 1; });
-      ctx.fillStyle = '#fff'; ctx.font = '400 22px "Londrina Solid"'; ctx.textAlign = 'left'; ctx.fillText(`Score ${song.score}`, 10, 26); ctx.textAlign = 'right'; ctx.fillText(song.combo > 1 ? `Combo x${song.combo}` : '', w - 10, 26);
+      ctx.fillStyle = '#fff'; ctx.font = '400 26px "Jersey 15"'; ctx.textAlign = 'left'; ctx.fillText(`Score ${song.score}`, 10, 26); ctx.textAlign = 'right'; ctx.fillText(song.combo > 1 ? `Combo x${song.combo}` : '', w - 10, 26);
       if (!song.over && now > song.notes[song.notes.length - 1].t + 1) { song.over = true; const pass = song.hits >= 10; result.hidden = false; result.innerHTML = `<h3>${pass ? 'Song complete!' : 'Almost there!'}</h3><p>You hit ${song.hits} of ${song.notes.length} notes. Best combo: ${song.best}. Score: ${song.score}.</p>`; if (pass) { addStar('song'); robot.cheer(); FX.confetti(70); A.chime(); say(`Amazing! You played Ode to Joy on bottles. ${song.hits} notes!`); sh.unlock(); } else { say('So close! Try again. You need 10 notes.'); } retry.hidden = false; mode = 'done'; }
-    } else if (mode === 'tune') { ctx.fillStyle = C.muted; ctx.font = '800 13px Nunito'; ctx.textAlign = 'center'; ctx.fillText('Drag a bottle up or down. Tap it to blow.', w / 2, 40); }
+    } else if (mode === 'tune') { ctx.fillStyle = C.muted; ctx.font = '400 18px "Jersey 15"'; ctx.textAlign = 'center'; ctx.fillText('Drag a bottle up or down. Tap it to blow.', w / 2, 40); }
     for (let i = 0; i < 5; i++) {
       const x = cx(i); lvl[i] += (water[i] - lvl[i]) * Math.min(1, dt * 12); slosh[i] *= .96; const top = BOT - lvl[i] * HIN, ok = locked[i];
       ctx.save(); bottlePath(x); ctx.clip(); ctx.fillStyle = 'rgba(255,255,255,.05)'; ctx.fillRect(x - bw(), TOP, bw() * 2, BOT - TOP); const wg = ctx.createLinearGradient(0, top, 0, BOT); wg.addColorStop(0, LANE[i]); wg.addColorStop(1, 'rgba(10,15,60,.9)'); ctx.fillStyle = wg; ctx.globalAlpha = .85; ctx.beginPath(); ctx.moveTo(x - bw(), BOT);
       for (let xx = -bw() / 2; xx <= bw() / 2; xx += 3) ctx.lineTo(x + xx, top + Math.sin(xx * .22 + t * 6) * (1 + slosh[i])); ctx.lineTo(x + bw(), BOT); ctx.fill(); ctx.globalAlpha = 1; ctx.restore();
       ctx.lineWidth = 3; ctx.strokeStyle = ok ? C.lime : '#fff'; ctx.shadowColor = ok ? C.lime : LANE[i]; ctx.shadowBlur = ok ? 20 : 8; bottlePath(x); ctx.stroke(); ctx.shadowBlur = 0;
       if (mode === 'tune' && !ok) { const ty = BOT - tw[i] * HIN, near = Math.abs(freq(i) / targets[i] - 1) < .12; ctx.setLineDash([7, 5]); ctx.strokeStyle = near ? C.lime : C.sun; ctx.lineWidth = 3; ctx.shadowColor = ctx.strokeStyle; ctx.shadowBlur = near ? 16 : 6; ctx.beginPath(); ctx.moveTo(x - bw() / 2 - 6, ty); ctx.lineTo(x + bw() / 2 + 6, ty); ctx.stroke(); ctx.setLineDash([]); ctx.shadowBlur = 0; }
-      ctx.textAlign = 'center'; ctx.fillStyle = ok ? C.lime : C.ink; ctx.font = '400 20px "Londrina Solid"'; ctx.fillText(names[i], x, H - 32); ctx.font = '700 11px "Space Mono", monospace'; ctx.fillStyle = C.muted; ctx.fillText(`${Math.round(freq(i))} Hz`, x, H - 16); ctx.fillText(`${(25 * (1 - lvl[i])).toFixed(1)} cm air`, x, H - 3);
+      ctx.textAlign = 'center'; ctx.fillStyle = ok ? C.lime : C.ink; ctx.font = '400 24px "Jersey 15"'; ctx.fillText(names[i], x, H - 32); ctx.font = '400 18px "Jersey 15", monospace'; ctx.fillStyle = C.muted; ctx.fillText(`${Math.round(freq(i))} Hz`, x, H - 16); ctx.fillText(`${(25 * (1 - lvl[i])).toFixed(1)} cm air`, x, H - 3);
       if (ok) { ctx.strokeStyle = C.lime; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x - 9, TOP + 20); ctx.lineTo(x - 2, TOP + 28); ctx.lineTo(x + 10, TOP + 12); ctx.stroke(); }
     }
     bubbles = bubbles.filter(b => { b.y -= b.v * dt; if (b.y < BOT - lvl[b.i] * HIN) return false; ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.beginPath(); ctx.arc(b.x, b.y, 2.5, 0, 6.2832); ctx.fill(); return true; });
   });
-  say("Let's craft a bottle band! Drag each bottle up or down until the water reaches the dashed line. Tap a bottle to blow across the top.");
+  say("Let's craft a bottle band! Drag each bottle up or down until the water reaches its dashed line. Tap a bottle to blow across the top and hear the note."); Chat.startIdle(['Drag a bottle up to add water.', 'The dashed line shows where the water should be.', 'The line turns green when you are close.']);
 }
 
 /* =====================================================
@@ -822,10 +921,10 @@ function step6() {
     const can = (x, y, col) => { c2.fillStyle = col; c2.strokeStyle = '#fff'; c2.lineWidth = 3; rr(c2, x - 22, y - 28, 44, 56, 8); c2.fill(); c2.stroke(); c2.fillStyle = '#fff'; c2.fillRect(x - 22, y - 12, 44, 4); c2.fillRect(x - 22, y + 8, 44, 4); };
     loop((t, dt) => {
       const { w, h: H } = s2; c2.clearRect(0, 0, w, H); const d = dist(), y = H / 2, xa = 60, xb = 60 + d, taut = d >= Ls() - 2, sag = taut ? 0 : Math.sqrt(3 * d * Math.max(0, Ls() - d) / 8);
-      if (taut && !wasTaut) { A.tone(200, .2, { type: 'triangle', gain: .1 }); } wasTaut = taut;
+      if (taut && !wasTaut) { A.tone(200, .2, { type: 'triangle', gain: .1 }); Chat.react('Tight! Now your message can travel!', 4000); } wasTaut = taut;
       c2.strokeStyle = taut ? C.lime : C.sun; c2.lineWidth = 3; c2.shadowColor = c2.strokeStyle; c2.shadowBlur = taut ? 14 : 0; c2.beginPath(); for (let k = 0; k <= 40; k++) { const u = k / 40, yy = y + 4 * Math.sin(u * Math.PI) * 0 + sag * 4 * u * (1 - u) * 1 + (taut ? Math.sin(t * 40 + u * 20) * 1.4 * Math.sin(u * Math.PI) : 0); k ? c2.lineTo(xa + d * u, yy) : c2.moveTo(xa, yy); } c2.stroke(); c2.shadowBlur = 0;
-      can(xa, y, C.pink); can(xb, y, C.cyan); c2.fillStyle = C.muted; c2.font = '800 12px Nunito'; c2.textAlign = 'center'; c2.fillText('You', xa, y + 48); c2.fillText('Friend', xb, y + 48);
-      c2.fillStyle = taut ? C.lime : C.bad; c2.font = '400 18px "Londrina Solid"'; c2.fillText(taut ? 'TIGHT! Signal strong' : 'Loose string. Pull tighter!', w / 2, 24);
+      can(xa, y, C.pink); can(xb, y, C.cyan); c2.fillStyle = C.muted; c2.font = '400 18px "Jersey 15"'; c2.textAlign = 'center'; c2.fillText('You', xa, y + 48); c2.fillText('Friend', xb, y + 48);
+      c2.fillStyle = taut ? C.lime : C.bad; c2.font = '400 22px "Jersey 15"'; c2.fillText(taut ? 'TIGHT! Signal strong' : 'Loose string. Pull tighter!', w / 2, 24);
       if (t - lastSend > 1.6) { lastSend = t; pulses.push({ p: 0, ok: taut }); }
       pulses = pulses.filter(pl => { pl.p += dt * (pl.ok ? .9 : .55); const lim = pl.ok ? 1 : .5; if (pl.p >= lim) { if (pl.ok) { ok++; A.ding(880); const cc = toClient(tcv, xb, y); FX.burst(cc.x, cc.y, [C.lime, C.cyan], 20, 240); FX.text(cc.x, cc.y - 40, 'Delivered!', C.lime); if (ok >= 2 && !ms.done(0)) { ms.mark(0); say('Message delivered! A tight string carries vibrations from can to can.'); timers.push(setTimeout(() => quiz(qHost, [{ id: 'q6', q: 'Astronauts on the Moon cannot hear each other without radios. Why?', o: ['There is no air to carry sound waves', 'The Moon is too bright', 'Their helmets are too heavy'], good: 'Exactly! Sound needs something to wiggle, like air, water or metal. Space is empty, so there is no sound.', hint: 'Sound is a wiggle that passes through stuff. What is missing in space?' }], () => sh.unlock()), 1800)); } } else { const cc = toClient(tcv, xa + d * .5, y); FX.text(cc.x, cc.y - 30, 'signal lost', C.bad); A.oops(); } return false; }
         const px = xa + d * pl.p, py = y + (taut ? 0 : sag * 4 * pl.p * (1 - pl.p)); c2.fillStyle = pl.ok ? C.lime : C.bad; c2.globalAlpha = pl.ok ? 1 : 1 - pl.p * 1.6; c2.shadowColor = c2.fillStyle; c2.shadowBlur = 16; c2.beginPath(); c2.arc(px, py, 7, 0, 6.2832); c2.fill(); c2.shadowBlur = 0; c2.globalAlpha = 1; return true; });
@@ -839,18 +938,18 @@ function step6() {
       if (i === 0) { ctx.fillStyle = 'rgba(55,242,255,.08)'; ctx.fillRect(0, y - lh / 2, w, lh); ctx.fillStyle = 'rgba(55,242,255,.35)'; for (let x = (t * 20) % 24; x < w; x += 24) for (let k = 0; k < 3; k++) ctx.fillRect(x + (k % 2) * 8, y - 16 + k * 14, 3, 3); }
       else if (i === 1) { ctx.fillStyle = 'rgba(184,255,61,.1)'; ctx.fillRect(0, y - lh / 2, w, lh); ctx.strokeStyle = 'rgba(184,255,61,.4)'; ctx.lineWidth = 2; for (let k = 0; k < 3; k++) { ctx.beginPath(); for (let x = 0; x <= w; x += 6) ctx.lineTo(x, y - 14 + k * 14 + Math.sin(x * .05 + t * 3 + k) * 4); ctx.stroke(); } }
       else { const g = ctx.createLinearGradient(0, y - lh / 2, 0, y + lh / 2); g.addColorStop(0, 'rgba(255,61,168,.28)'); g.addColorStop(.5, 'rgba(255,255,255,.18)'); g.addColorStop(1, 'rgba(255,61,168,.28)'); ctx.fillStyle = g; ctx.fillRect(0, y - lh / 2, w, lh); ctx.fillStyle = 'rgba(255,255,255,.4)'; for (let x = 20; x < w; x += 46) { ctx.beginPath(); ctx.arc(x, y - lh / 2 + 6, 2.5, 0, 6.2832); ctx.arc(x, y + lh / 2 - 6, 2.5, 0, 6.2832); ctx.fill(); } }
-      ctx.restore(); ctx.fillStyle = C.muted; ctx.font = '800 12px Nunito'; ctx.textAlign = 'left'; ctx.fillText(l.n.toUpperCase(), 12, y - lh / 2 - 4);
+      ctx.restore(); ctx.fillStyle = C.muted; ctx.font = '400 18px "Jersey 15"'; ctx.textAlign = 'left'; ctx.fillText(l.n.toUpperCase(), 12, y - lh / 2 - 4);
       let p = 0; if (st === 'run' || st === 'done') p = clamp((performance.now() / 1000 - t0) / l.dur, 0, 1); if (st === 'done') p = 1; if (p >= 1 && !fin.includes(i) && st === 'run') finish(i);
       const x = x0() + (x1() - x0()) * p; trails[i].push([x, y]); if (trails[i].length > 18) trails[i].shift();
       trails[i].forEach(([tx, ty], k) => { ctx.globalAlpha = k / 18 * .6; ctx.fillStyle = l.col; ctx.beginPath(); ctx.arc(tx, ty, 4 + k * .6, 0, 6.2832); ctx.fill(); }); ctx.globalAlpha = 1;
       ctx.shadowColor = l.col; ctx.shadowBlur = 22; ctx.fillStyle = l.col; ctx.beginPath(); ctx.arc(x, y, 14, 0, 6.2832); ctx.fill(); ctx.shadowBlur = 0; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; for (let k = 1; k <= 2; k++) { ctx.globalAlpha = (1 - (t * 2 % 1)) * .6 / k; ctx.beginPath(); ctx.arc(x, y, 14 + ((t * 2 + k * .5) % 1) * 18, 0, 6.2832); ctx.stroke(); } ctx.globalAlpha = 1;
     });
     ctx.fillStyle = '#fff'; for (let k = 0; k < 8; k++) for (let j = 0; j < 2; j++) { ctx.globalAlpha = (k + j) % 2 ? .9 : .25; ctx.fillRect(x1() + 18 + j * 8, 6 + k * (H - 12) / 8, 8, (H - 12) / 8); } ctx.globalAlpha = 1;
-    if (st === 'idle') { ctx.fillStyle = C.muted; ctx.font = '800 14px Nunito'; ctx.textAlign = 'center'; ctx.fillText(guess == null ? 'Pick a winner, then press GO!' : 'Press GO!', w / 2, H - 6); }
-    if (cd) { ctx.fillStyle = C.sun; ctx.shadowColor = C.sun; ctx.shadowBlur = 30; ctx.font = '400 90px "Londrina Solid"'; ctx.textAlign = 'center'; ctx.fillText(cd, w / 2, H / 2 + 30); ctx.shadowBlur = 0; }
-    if (banner) { banner.t += dt; const s = Math.min(1, banner.t * 4); ctx.save(); ctx.translate(w / 2, H / 2); ctx.scale(s, s); ctx.fillStyle = '#fff'; ctx.shadowColor = C.pink; ctx.shadowBlur = 30; ctx.font = '400 44px "Londrina Solid"'; ctx.textAlign = 'center'; ctx.globalAlpha = Math.max(0, 1.6 - banner.t); ctx.fillText(banner.txt, 0, 14); ctx.restore(); ctx.globalAlpha = 1; ctx.shadowBlur = 0; }
+    if (st === 'idle') { ctx.fillStyle = C.muted; ctx.font = '400 18px "Jersey 15"'; ctx.textAlign = 'center'; ctx.fillText(guess == null ? 'Pick a winner, then press GO!' : 'Press GO!', w / 2, H - 6); }
+    if (cd) { ctx.fillStyle = C.sun; ctx.shadowColor = C.sun; ctx.shadowBlur = 30; ctx.font = '400 90px "Jersey 15"'; ctx.textAlign = 'center'; ctx.fillText(cd, w / 2, H / 2 + 30); ctx.shadowBlur = 0; }
+    if (banner) { banner.t += dt; const s = Math.min(1, banner.t * 4); ctx.save(); ctx.translate(w / 2, H / 2); ctx.scale(s, s); ctx.fillStyle = '#fff'; ctx.shadowColor = C.pink; ctx.shadowBlur = 30; ctx.font = '400 44px "Jersey 15"'; ctx.textAlign = 'center'; ctx.globalAlpha = Math.max(0, 1.6 - banner.t); ctx.fillText(banner.txt, 0, 14); ctx.restore(); ctx.globalAlpha = 1; ctx.shadowBlur = 0; }
   });
-  say('Sound race! Does sound travel fastest through air, water, or steel? Pick your winner, then press go!');
+  say('Sound race! Does sound travel fastest through air, water, or steel? Pick your winner, then press go!'); Chat.startIdle(['Pick one of the three buttons for your winner.', 'Then press the big GO button!']);
 }
 
 /* =====================================================
@@ -866,7 +965,7 @@ function step7() {
   slots.append(...slotEls); sh.body.append(cv, h('div', { class: 'row' }, muffBtn, h('span', { class: 'hint' }, 'Ear muffs take away 25 dB.')), deck, slots, ms.ul, qHost);
   const { ctx, size } = setupCanvas(cv); let target = 20, needle = 20, vel = 0, muff = false, placed = 0, quizzed = false, danger = 0, level = 0, bars = Array.from({ length: 36 }, () => 0);
   const eff = db => muff ? Math.max(20, db - 25) : db;
-  function show(db) { target = eff(db); A.loud(eff(db)); level = clamp((eff(db) - 20) / 120, 0, 1); if (eff(db) > 85) { FX.shakeIt(.15 + (eff(db) - 85) / 45 * .55); danger = 1; buzz(60); } }
+  function show(db) { target = eff(db); A.loud(eff(db)); if (eff(db) > 85) Chat.react(['Ouch, my ears!', 'Yikes, that is LOUD!', 'Too loud! Cover your ears!'], 2500); level = clamp((eff(db) - 20) / 120, 0, 1); if (eff(db) > 85) { FX.shakeIt(.15 + (eff(db) - 85) / 45 * .55); danger = 1; buzz(60); } }
   muffBtn.onclick = () => { muff = !muff; A.ensure(); A.muff(muff); muffBtn.textContent = 'Ear muffs: ' + (muff ? 'ON' : 'OFF'); muffBtn.setAttribute('aria-pressed', muff); A.tone(muff ? 200 : 500, .2, { slide: muff ? 120 : 800, type: 'triangle', gain: .08 }); if (muff) say('Ear muffs on! Everything sounds quieter and safer.'); else say('Ear muffs off.'); };
   function place(card, s, slot) {
     const i = +slot.dataset.i; slot.classList.add('full'); slot.classList.remove('hover'); card.className = 'dcard placed'; card.style.cssText = ''; card.innerHTML = ''; card.append(h('span', null, s.n), h('span', null, `${s.db} dB`)); slot.append(card); placed++;
@@ -892,14 +991,14 @@ function step7() {
     const { w, h: H } = size; ctx.clearRect(0, 0, w, H); const cx = w / 2, cy = H - 44, R = Math.min(w * .42, H - 70);
     vel += (target - needle) * 90 * dt; vel *= Math.pow(.02, dt); needle += vel * dt; danger *= .96; level *= .98;
     for (let k = 0; k < 60; k++) { const a0 = Math.PI + k / 60 * Math.PI, a1 = Math.PI + (k + 1.1) / 60 * Math.PI, db = 20 + k / 60 * 120; ctx.strokeStyle = db < 70 ? C.good : db < 85 ? C.sun : db < 110 ? C.orange : C.pink; ctx.lineWidth = 16; ctx.beginPath(); ctx.arc(cx, cy, R, a0, a1); ctx.stroke(); }
-    ctx.fillStyle = C.muted; ctx.font = '800 11px Nunito'; ctx.textAlign = 'center'; for (let d = 20; d <= 140; d += 20) { const a = Math.PI + (d - 20) / 120 * Math.PI; ctx.fillText(d, cx + Math.cos(a) * (R + 20), cy + Math.sin(a) * (R + 20) + 4); }
+    ctx.fillStyle = C.muted; ctx.font = '400 18px "Jersey 15"'; ctx.textAlign = 'center'; for (let d = 20; d <= 140; d += 20) { const a = Math.PI + (d - 20) / 120 * Math.PI; ctx.fillText(d, cx + Math.cos(a) * (R + 20), cy + Math.sin(a) * (R + 20) + 4); }
     const na = Math.PI + clamp((needle - 20) / 120, 0, 1) * Math.PI; ctx.strokeStyle = '#fff'; ctx.shadowColor = '#fff'; ctx.shadowBlur = 12; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(na) * (R - 8), cy + Math.sin(na) * (R - 8)); ctx.stroke(); ctx.shadowBlur = 0; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(cx, cy, 9, 0, 6.2832); ctx.fill();
-    ctx.fillStyle = needle > 85 ? C.pink : C.cyan; ctx.font = '400 34px "Londrina Solid"'; ctx.fillText(Math.round(needle) + ' dB', cx, cy - R * .35);
-    if (needle > 85 && danger > .05) { ctx.fillStyle = C.pink; ctx.font = '400 20px "Londrina Solid"'; ctx.globalAlpha = .5 + .5 * Math.sin(t * 20); ctx.fillText('DANGER! TOO LOUD', cx, cy - R * .6); ctx.globalAlpha = 1; }
+    ctx.fillStyle = needle > 85 ? C.pink : C.cyan; ctx.font = '400 34px "Jersey 15"'; ctx.fillText(Math.round(needle) + ' dB', cx, cy - R * .35);
+    if (needle > 85 && danger > .05) { ctx.fillStyle = C.pink; ctx.font = '400 24px "Jersey 15"'; ctx.globalAlpha = .5 + .5 * Math.sin(t * 20); ctx.fillText('DANGER! TOO LOUD', cx, cy - R * .6); ctx.globalAlpha = 1; }
     for (let i = 0; i < bars.length; i++) { const tgt = level * (.4 + .6 * Math.abs(Math.sin(t * 9 + i * .7))) * 38; bars[i] += (tgt - bars[i]) * .35; const bx = 10 + i * (w - 20) / bars.length; ctx.fillStyle = hue(180 + i * 5, .8); ctx.fillRect(bx, H - 4 - bars[i], (w - 20) / bars.length - 3, bars[i] + 2); }
-    if (muff) { ctx.fillStyle = C.pink; ctx.font = '800 12px Nunito'; ctx.textAlign = 'left'; ctx.fillText('EAR MUFFS ON (−25 dB)', 10, 18); }
+    if (muff) { ctx.fillStyle = C.pink; ctx.font = '400 18px "Jersey 15"'; ctx.textAlign = 'left'; ctx.fillText('EAR MUFFS ON (−25 dB)', 10, 18); }
   });
-  say('Last mission! Drag each sound onto the ladder. Quietest at the top, loudest at the bottom.');
+  say('Last mission! Drag each sound onto the ladder. The quietest goes at the top and the loudest at the bottom. You can also just tap a card!'); Chat.startIdle(['Which sound is the quietest? Start with that one.', 'Drag a card to a ladder step.', 'A whisper is very quiet. A jet is very loud.']);
 }
 
 /* =====================================================
@@ -926,7 +1025,7 @@ window.addEventListener('pagehide', () => Voice.stop());
 (function loader() {
   const L = $('#loader'), cv = $('#helix'), c = cv.getContext('2d'), fill = $('#ldFill'), btn = null;
   let W = 300, H = 400, on = true, t0 = performance.now(), ready = false;
-  const fit = () => { const r = cv.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1); W = r.width; H = r.height; cv.width = Math.round(W * d); cv.height = Math.round(H * d); c.setTransform(d, 0, 0, d, 0, 0); };
+  const fit = () => { const d = Math.min(2, window.devicePixelRatio || 1); W = cv.clientWidth || 300; H = cv.clientHeight || 400; cv.width = Math.round(W * d); cv.height = Math.round(H * d); c.setTransform(d, 0, 0, d, 0, 0); };
   fit(); addEventListener('resize', fit);
   const sparks = [[.12, .2, 0], [.9, .08, 1.3], [.86, .5, 2.1], [.1, .78, 3.2], [.74, .26, 4.4]];
   const plus = (x, y, s, a) => { c.globalAlpha = a; c.fillStyle = '#BFEFFF'; c.shadowColor = '#8FD8F4'; c.shadowBlur = 10; c.fillRect(x - s * .15, y - s, s * .3, s * 2); c.fillRect(x - s, y - s * .15, s * 2, s * .3); c.shadowBlur = 0; c.globalAlpha = 1; };
