@@ -42,10 +42,618 @@ function sfx(k,v=1){if(!AC||S.mute)return;const n=performance.now();if(n-(SL[k]|
  case'door':tone(150,.3,'sawtooth',.2,70);noise(.2,600,150,.3);break}}
 /* recorded music: the lobby theme (road / outside / Training Center) and the battle theme */
 const TRK={cur:null,el:{},vol:{lobby:.62,battle:.8}};
-function trackEl(k){if(!TRK.el[k]){const a=new Audio(AUD[k]);a.loop=true;a.preload='auto';a.muted=S.mute;TRK.el[k]=a}return TRK.el[k]}
+function trackEl(k){if(k==='lobby')return null;if(!TRK.el[k]){const a=new Audio(AUD[k]);a.loop=true;a.preload='auto';a.muted=S.mute;TRK.el[k]=a}return TRK.el[k]}
 function fadeTo(a,v,done){clearInterval(a._f);a._f=setInterval(()=>{const d=v-a.volume;if(Math.abs(d)<.04){a.volume=v;clearInterval(a._f);done&&done()}else a.volume=clamp(a.volume+Math.sign(d)*.04,0,1)},60)}
-function track(k){if(TRK.cur===k)return;const old=TRK.cur;TRK.cur=k;if(old&&TRK.el[old]){const a=TRK.el[old];fadeTo(a,0,()=>{if(TRK.cur!==old)a.pause()})}
+function track(k){if(TRK.cur===k)return;const old=TRK.cur;TRK.cur=k;if(old==='lobby'&&window.LM)LM.stop();if(k==='lobby'){window.LM&&LM.start();return}if(old&&TRK.el[old]){const a=TRK.el[old];fadeTo(a,0,()=>{if(TRK.cur!==old)a.pause()})}
  if(k){try{const a=trackEl(k);a.muted=S.mute;if(a.paused){a.currentTime=0;a.volume=0;const pr=a.play();pr&&pr.catch&&pr.catch(()=>{})}fadeTo(a,TRK.vol[k])}catch(e){}}}
+
+/* lobby theme: synthesized live (92 BPM) */
+(function(){
+const MU = {
+    step: 0,
+    next: 0,
+    mode: "",
+    loop: 0,
+    bv: null,
+    bm: null,
+    pv: null,
+  },
+  mf = (n) => 440 * Math.pow(2, (n - 69) / 12),
+  rnd = (a, b) => a + Math.random() * (b - a),
+  jit = (ms) => ((Math.random() - 0.5) * ms) / 1e3,
+  vv = (v) => v * (0.84 + 0.3 * Math.random());
+let MG = null,
+  MB = null,
+  BUS = null,
+  LB = null,
+  BB = null,
+  IRB = null;
+const CH = [
+    [48, 51, 55, 58, 62],
+    [53, 56, 60, 63, 67],
+    [50, 53, 56, 60],
+    [55, 59, 65, 63],
+    [56, 60, 63, 67, 70],
+    [58, 62, 67, 68],
+    [51, 55, 58, 62, 65],
+    [55, 59, 65, 68],
+  ],
+  ROOT = [36, 41, 38, 43, 44, 46, 39, 43],
+  PROG = [
+    [0, 0],
+    [1, 1],
+    [2, 3],
+    [0, 0],
+    [4, 4],
+    [5, 5],
+    [6, 2],
+    [7, 7],
+  ],
+  LRIFF = [
+    [
+      [0, 0, 1],
+      [2, 0, 0.4],
+      [3, 12, 0.7],
+      [6, 0, 0.9],
+      [7, 7, 0.5],
+      [10, 0, 0.9],
+      [12, 5, 0.7],
+      [14, 10, 0.5],
+    ],
+    [
+      [0, 0, 1],
+      [3, 0, 0.5],
+      [5, 12, 0.6],
+      [6, 10, 0.5],
+      [8, 7, 0.8],
+      [10, 0, 0.9],
+      [13, 0, 0.4],
+      [14, 12, 0.6],
+    ],
+    [
+      [0, 0, 1],
+      [2, 7, 0.4],
+      [4, 0, 0.8],
+      [7, 12, 0.6],
+      [9, 10, 0.5],
+      [10, 7, 0.8],
+      [12, 0, 0.9],
+      [15, 0, 0.4],
+    ],
+  ],
+  RC = {
+    0: [0.55, 0.9],
+    3: [0.22, 0.6],
+    6: [0.28, 0.7],
+    10: [0.32, 0.7],
+    13: [0.22, 0.55],
+  },
+  MEL = [
+    [
+      [3, 79, 2],
+      [6, 77, 2],
+      [8, 75, 3],
+      [12, 74, 3],
+    ],
+    [
+      [3, 80, 2],
+      [6, 79, 2],
+      [8, 77, 3],
+      [12, 75, 4],
+    ],
+    [
+      [0, 77, 3],
+      [3, 75, 2],
+      [6, 74, 2],
+      [8, 71, 3],
+      [12, 74, 2],
+      [14, 77, 2],
+    ],
+    [
+      [0, 75, 4],
+      [6, 72, 2],
+      [8, 74, 3],
+      [12, 72, 4],
+    ],
+    [
+      [3, 79, 2],
+      [6, 82, 3],
+      [10, 79, 2],
+      [12, 75, 4],
+    ],
+    [
+      [0, 77, 3],
+      [4, 74, 2],
+      [6, 77, 2],
+      [8, 79, 3],
+      [12, 77, 4],
+    ],
+    [
+      [0, 82, 3],
+      [3, 79, 3],
+      [6, 77, 2],
+      [8, 77, 3],
+      [12, 74, 4],
+    ],
+    [
+      [0, 80, 2],
+      [2, 77, 2],
+      [4, 75, 3],
+      [8, 74, 2],
+      [10, 71, 2],
+      [12, 68, 4],
+    ],
+  ],
+  DOR = [0, 2, 3, 5, 7, 9, 10];
+
+function mkBus(wet, dly, dtime) {
+  const bi = AC.createGain(),
+    dry = AC.createGain(),
+    fade = AC.createGain(),
+    comp = AC.createDynamicsCompressor();
+  ((fade.gain.value = 0),
+    (comp.threshold.value = -22),
+    (comp.knee.value = 14),
+    (comp.ratio.value = 3.2),
+    (comp.attack.value = 0.008),
+    (comp.release.value = 0.22),
+    fade.connect(comp),
+    comp.connect(OUT),
+    bi.connect(fade),
+    dry.connect(fade));
+  const cv = AC.createConvolver();
+  cv.buffer = IRB;
+  const rg = AC.createGain();
+  ((rg.gain.value = wet), bi.connect(rg), rg.connect(cv), cv.connect(fade));
+  const dl = AC.createDelay(1.5);
+  dl.delayTime.value = dtime;
+  const fb = AC.createGain();
+  fb.gain.value = 0.33;
+  const lp = AC.createBiquadFilter();
+  ((lp.type = "lowpass"), (lp.frequency.value = 2400));
+  const ds = AC.createGain();
+  return (
+    (ds.gain.value = dly),
+    bi.connect(ds),
+    ds.connect(dl),
+    dl.connect(lp),
+    lp.connect(fb),
+    fb.connect(dl),
+    lp.connect(fade),
+    { in: bi, dry: dry, fade: fade }
+  );
+}
+function pnr(node, pan, out) {
+  if (pan && AC.createStereoPanner) {
+    const p = AC.createStereoPanner();
+    ((p.pan.value = pan), node.connect(p), p.connect(out));
+  } else node.connect(out);
+}
+function tone(t, f, dur, v, type, att, o) {
+  o = o || {};
+  const os = AC.createOscillator(),
+    g = AC.createGain();
+  if (
+    (o.wave ? os.setPeriodicWave(o.wave) : (os.type = type),
+    os.frequency.setValueAtTime(o.from || f, t),
+    o.from &&
+      os.frequency.exponentialRampToValueAtTime(f, t + (o.slide || 0.05)),
+    o.det && (os.detune.value = o.det),
+    g.gain.setValueAtTime(0, t),
+    g.gain.linearRampToValueAtTime(v, t + att),
+    g.gain.exponentialRampToValueAtTime(8e-4, t + dur),
+    o.vib)
+  ) {
+    const l = AC.createOscillator(),
+      lg = AC.createGain();
+    ((l.frequency.value = o.vibr || 5.3),
+      lg.gain.setValueAtTime(0, t),
+      lg.gain.setValueAtTime(0, t + (o.vd || 0.12)),
+      lg.gain.linearRampToValueAtTime(f * o.vib, t + (o.vd || 0.12) + 0.3),
+      l.connect(lg),
+      lg.connect(os.frequency),
+      l.start(t),
+      l.stop(t + dur + 0.05));
+  }
+  let n = os;
+  if (o.lp) {
+    const fl = AC.createBiquadFilter();
+    ((fl.type = "lowpass"),
+      (fl.Q.value = o.q || 0.8),
+      fl.frequency.setValueAtTime(o.lp[0], t),
+      fl.frequency.exponentialRampToValueAtTime(
+        o.lp[1],
+        t + (o.lpt || 0.6 * dur),
+      ),
+      os.connect(fl),
+      (n = fl));
+  }
+  (n.connect(g),
+    pnr(g, o.pan, o.dry ? BUS.dry : BUS.in),
+    os.start(t),
+    os.stop(t + dur + 0.05));
+}
+function noise(t, dur, type, f, q, v, o) {
+  o = o || {};
+  const s = AC.createBufferSource(),
+    fl = AC.createBiquadFilter(),
+    g = AC.createGain();
+  ((s.buffer = NB),
+    (s.loop = !0),
+    (fl.type = type),
+    (fl.frequency.value = f),
+    (fl.Q.value = q || 1),
+    g.gain.setValueAtTime(v, t),
+    g.gain.exponentialRampToValueAtTime(8e-4, t + dur),
+    s.connect(fl),
+    fl.connect(g),
+    pnr(g, o.pan, o.dry ? BUS.dry : BUS.in),
+    s.start(t, 0.6 * Math.random()),
+    s.stop(t + dur + 0.03));
+}
+function kick(t, v) {
+  const o = AC.createOscillator(),
+    g = AC.createGain();
+  (o.frequency.setValueAtTime(rnd(125, 145), t),
+    o.frequency.exponentialRampToValueAtTime(rnd(42, 50), t + 0.11),
+    g.gain.setValueAtTime(0.26 * v, t),
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.24),
+    o.connect(g),
+    g.connect(BUS.dry),
+    o.start(t),
+    o.stop(t + 0.27),
+    noise(t, 0.02, "highpass", 2500, 0.7, 0.04 * v, { dry: 1 }));
+}
+function snare(t, v, pan) {
+  (noise(t, rnd(0.1, 0.14), "bandpass", rnd(1700, 2100), 0.8, 0.09 * v, {
+    pan: pan,
+  }),
+    noise(t, 0.07, "highpass", 5200, 0.7, 0.035 * v, { pan: pan }),
+    tone(t, rnd(175, 195), 0.09, 0.05 * v, "triangle", 0.002, { pan: pan }));
+}
+function pad(t, notes, dur, v) {
+  const fl = AC.createBiquadFilter(),
+    og = AC.createGain();
+  ((fl.type = "lowpass"),
+    (fl.Q.value = 0.7),
+    fl.frequency.setValueAtTime(520, t),
+    fl.frequency.linearRampToValueAtTime(1500, t + 0.6 * dur),
+    fl.frequency.linearRampToValueAtTime(700, t + dur),
+    og.gain.setValueAtTime(0, t),
+    og.gain.linearRampToValueAtTime(v, t + 0.7),
+    og.gain.setValueAtTime(v, t + Math.max(0.8, dur - 0.5)),
+    og.gain.linearRampToValueAtTime(0, t + dur),
+    fl.connect(og),
+    og.connect(BUS.in),
+    notes.forEach((n) => {
+      for (const d of [-9, 0, 8]) {
+        const o = AC.createOscillator(),
+          pg = AC.createGain();
+        ((o.type = "sawtooth"),
+          (o.frequency.value = mf(n)),
+          (o.detune.value = d + 5 * (Math.random() - 0.5)),
+          (pg.gain.value = 0.33),
+          o.connect(pg),
+          pg.connect(fl),
+          o.start(t),
+          o.stop(t + dur + 0.05));
+      }
+    }));
+}
+function voiceLead(chord) {
+  const prev = MU.pv,
+    out = chord.map((n) => {
+      if (!prev) return n;
+      let best = n,
+        bd = 1e9;
+      const avg = prev.reduce((a, b) => a + b, 0) / prev.length;
+      for (const c of [n - 12, n, n + 12]) {
+        const d = Math.abs(c - avg);
+        d < bd && c >= 46 && c <= 74 && ((bd = d), (best = c));
+      }
+      return best;
+    });
+  return ((MU.pv = out), out);
+}
+function mutMel(bar, pass, sc, quiet) {
+  const base = MEL[bar],
+    pm = [0, 0.22, 0.34, 0.16][pass % 4],
+    out = [];
+  let sd = 11.3 * pass + 5.7 * bar,
+    i = 0;
+  const r = () => R(sd + 2.9 * ++i);
+  if (quiet && pass % 4 == 0 && bar < 4) return [];
+  for (const m of base) {
+    const x = r();
+    if (x < 0.35 * pm) continue;
+    let n = m[1];
+    (x < pm && (n = snapN(n, r() < 0.5 ? 1 : -1, sc)),
+      out.push([m[0], n, m[2]]),
+      r() < 0.4 * pm && m[0] > 0 && out.push([m[0] - 1, snapN(n, -1, sc), 1]));
+  }
+  return out;
+}
+function uStep(step, t, spb) {
+  const bar = (step >> 4) % 8,
+    s = 15 & step,
+    pass = MU.loop,
+    UR = [41, 37, 44, 39, 41, 37, 43, 43][bar],
+    UC = [
+      [53, 56, 60, 65],
+      [49, 53, 56, 61],
+      [56, 60, 63, 68],
+      [51, 55, 58, 63],
+      [53, 56, 60, 65],
+      [49, 53, 56, 61],
+      [55, 59, 62, 67],
+      [55, 59, 62, 67],
+    ][bar],
+    LD = [65, 67, 68, 70, 72, 73, 75, 77],
+    fill = bar % 4 === 3 && s >= 12;
+  (s % 4 === 0 && kick(t, 1.2),
+    10 === s && bar % 2 && kick(t, 0.9),
+    15 === s && bar % 2 == 0 && kick(t, 0.6));
+  (4 === s || 12 === s) && !fill && snare(t, 1.35, 0);
+  fill && snare(t, 0.8 + 0.18 * (s - 12), 0);
+  (noise(t, 0.035, "highpass", 8e3, 0.8, s % 2 ? 0.022 : 0.04, {
+    pan: s % 2 ? 0.25 : -0.25,
+  }),
+    2 === s % 4 && noise(t, 0.12, "highpass", 6500, 0.6, 0.05));
+  0 === s &&
+    bar % 4 == 0 &&
+    (noise(t, 1.2, "highpass", 5200, 0.5, 0.07),
+    noise(t, 0.6, "bandpass", 3e3, 0.4, 0.04));
+  (s % 2 == 0 || s % 4 === 3) &&
+    tone(
+      t,
+      mf(UR + (6 === s % 8 ? 12 : 3 === s % 8 ? 7 : 0)),
+      0.85 * spb,
+      0.16,
+      "sawtooth",
+      0.004,
+      { lp: [1100, 260], lpt: 0.7 * spb, q: 2, dry: 1 },
+    );
+  s % 4 === 0 && tone(t, mf(UR), 3.2 * spb, 0.17, "sine", 0.005, { dry: 1 });
+  if ([0, 3, 6, 10, 12].includes(s))
+    UC.forEach((n, i) =>
+      tone(t, mf(n + 12), 1.6 * spb, 0.028, "sawtooth", 0.004, {
+        lp: [3200, 700],
+        lpt: 1.2 * spb,
+        det: (i - 1.5) * 7,
+        pan: (i - 1.5) * 0.25,
+      }),
+    );
+  tone(
+    t,
+    mf(UC[(s + bar) % UC.length] + 24),
+    0.7 * spb,
+    0.03,
+    "square",
+    0.002,
+    { lp: [3800, 1200], lpt: 0.6 * spb, pan: s % 2 ? 0.35 : -0.35 },
+  );
+  if (bar >= 4 && [0, 6, 8, 14].includes(s)) {
+    const n = LD[Math.floor(8 * R(bar * 3.1 + s * 1.7 + pass * 0.9))];
+    tone(
+      t,
+      mf(n + 12),
+      (s % 8 === 0 ? 3.2 : 1.6) * spb,
+      0.05,
+      "sawtooth",
+      0.006,
+      { lp: [4200, 1800], lpt: 2 * spb, vib: 0.012, vibr: 6, det: 6 },
+    );
+  }
+  7 === bar &&
+    0 === s &&
+    tone(t, mf(96), 15 * spb, 0.035, "sawtooth", 0.4, {
+      from: mf(60),
+      slide: 14 * spb,
+      lp: [1500, 7e3],
+      lpt: 14 * spb,
+    });
+}
+function lStep(step, t, spb) {
+  const bar = (step >> 4) % 8,
+    s = 15 & step,
+    pass = MU.loop,
+    pr = PROG[bar],
+    half = s >= 8 ? 1 : 0,
+    ci = pr[half],
+    chord = CH[ci],
+    root = ROOT[ci],
+    inten = [0.6, 0.88, 1, 0.82][pass % 4];
+  0 === s &&
+    (MU.bv = {
+      riff: Math.floor(3 * R(7.3 * pass + 1.9 * bar)),
+      mel: mutMel(bar, pass, DOR, !0),
+      vc: voiceLead(CH[pr[0]]),
+    });
+  const bv = MU.bv || { riff: 0, mel: [], vc: chord },
+    vc = half && pr[1] !== pr[0] ? voiceLead(chord) : bv.vc;
+  (0 === s || (8 === s && pr[1] !== pr[0])) &&
+    pad(t, vc, (pr[0] === pr[1] && 0 === s ? 16 : 8) * spb, 0.017 * inten);
+  const rc = RC[s];
+  rc &&
+    Math.random() < (pass % 4 == 0 ? 0.6 : 0.92) &&
+    vc.forEach((n, i) =>
+      (function (t, f, dur, v, pan) {
+        const c = AC.createOscillator(),
+          m = AC.createOscillator(),
+          mg = AC.createGain(),
+          g = AC.createGain(),
+          tr = AC.createOscillator(),
+          tg = AC.createGain();
+        ((c.frequency.value = f),
+          (m.frequency.value = f),
+          mg.gain.setValueAtTime(1.7 * f, t),
+          mg.gain.exponentialRampToValueAtTime(0.12 * f, t + 0.34),
+          m.connect(mg),
+          mg.connect(c.frequency),
+          g.gain.setValueAtTime(0, t),
+          g.gain.linearRampToValueAtTime(v, t + 0.004),
+          g.gain.exponentialRampToValueAtTime(0.35 * v, t + 0.18),
+          g.gain.exponentialRampToValueAtTime(8e-4, t + dur),
+          (tr.frequency.value = 4.3),
+          (tg.gain.value = 0.1 * v),
+          tr.connect(tg),
+          tg.connect(g.gain),
+          c.connect(g),
+          pnr(g, pan, BUS.in),
+          c.start(t),
+          m.start(t),
+          tr.start(t),
+          c.stop(t + dur + 0.05),
+          m.stop(t + dur + 0.05),
+          tr.stop(t + dur + 0.05));
+      })(
+        t + i * rnd(0.005, 0.013) + jit(12),
+        mf(n),
+        rc[0] * rnd(0.9, 1.12),
+        vv(0.05 * rc[1] * inten),
+        i % 2 ? -0.3 : 0.3,
+      ),
+    );
+  for (const r of LRIFF[bv.riff])
+    if (r[0] === s) {
+      const f = mf(root + r[1]),
+        v = vv(0.2 * r[2]),
+        d = 0.18 + (r[2] > 0.8 ? 0.1 : 0),
+        tt = t + jit(9);
+      (tone(tt, f, d, v, "sawtooth", 0.006, {
+        lp: [900, 220],
+        lpt: 0.16,
+        dry: 1,
+      }),
+        tone(tt, f, d, 0.55 * v, "sine", 0.006, { dry: 1 }));
+    }
+  if (15 === s && 7 !== bar && Math.random() < 0.4) {
+    const nx = ROOT[PROG[(bar + 1) % 8][0]];
+    tone(t + jit(6), mf(nx - 1), 0.1, vv(0.12), "sawtooth", 0.005, {
+      lp: [800, 250],
+      dry: 1,
+    });
+  }
+  (0 === s
+    ? kick(t + jit(6), vv(0.95 * inten))
+    : 7 === s && Math.random() < 0.85
+      ? kick(t + jit(7), vv(0.65 * inten))
+      : 10 === s && kick(t + jit(7), vv(0.8 * inten)),
+    4 === s || 12 === s
+      ? snare(t + 0.012 + jit(8), vv(inten), -0.1)
+      : (2 === s || 9 === s || 15 === s) &&
+        Math.random() < 0.6 &&
+        snare(t + jit(8), vv(0.22), 0.1),
+    7 === bar &&
+      s >= 12 &&
+      pass % 2 == 1 &&
+      snare(t + jit(5), 0.3 + 0.18 * (s - 12), 0),
+    (function (t, v, open, pan) {
+      noise(
+        t,
+        open ? rnd(0.15, 0.22) : rnd(0.028, 0.05),
+        "highpass",
+        rnd(7e3, 8500),
+        0.7,
+        v,
+        { pan: pan },
+      );
+    })(
+      t + jit(7),
+      14 === s
+        ? 0.034
+        : (s % 4 == 0 ? 0.034 : s % 2 == 0 ? 0.024 : 0.013) * rnd(0.8, 1.15),
+      14 === s,
+      s % 2 ? 0.3 : -0.25,
+    ),
+    (2 !== bar && 6 !== bar) ||
+      14 !== s ||
+      pass % 2 != 0 ||
+      (function (t, f) {
+        const o = AC.createOscillator(),
+          b = AC.createBiquadFilter(),
+          g = AC.createGain();
+        ((o.type = "sawtooth"),
+          (o.frequency.value = f),
+          (b.type = "bandpass"),
+          (b.Q.value = 6),
+          b.frequency.setValueAtTime(450, t),
+          b.frequency.exponentialRampToValueAtTime(2400, t + 0.14),
+          g.gain.setValueAtTime(0.001, t),
+          g.gain.linearRampToValueAtTime(0.07, t + 0.02),
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.2),
+          o.connect(b),
+          b.connect(g),
+          pnr(g, 0.3, BUS.in),
+          o.start(t),
+          o.stop(t + 0.22));
+      })(t + jit(8), mf(chord[2] + 12)));
+  for (const m of bv.mel)
+    if (m[0] === s) {
+      const f = mf(m[1]),
+        d = Math.max(0.28, m[2] * spb * 1.5),
+        tt = t + jit(14) - 0.006;
+      (tone(tt, f, d, vv(0.065), "triangle", 0.02, {
+        vib: 0.006,
+        vd: 0.14,
+        from: f * (Math.random() < 0.35 ? 0.975 : 1),
+        slide: 0.07,
+        pan: 0.12,
+      }),
+        tone(tt, 2 * f, 0.2, vv(0.012), "sine", 0.004, { pan: 0.12 }),
+        noise(tt, 0.05, "bandpass", 2 * f, 2.2, 0.018, { pan: 0.12 }));
+    }
+}
+function thump(t, v) {
+  const o = AC.createOscillator(),
+    g = AC.createGain();
+  (o.frequency.setValueAtTime(95, t),
+    o.frequency.exponentialRampToValueAtTime(34, t + 0.18),
+    g.gain.setValueAtTime(0.34 * v, t),
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.42),
+    o.connect(g),
+    g.connect(BUS.dry),
+    o.start(t),
+    o.stop(t + 0.45),
+    noise(t, 0.03, "lowpass", 500, 0.7, 0.05 * v, { dry: 1 }));
+}
+function boom(t) {
+  (tone(t, 30, 1.3, 0.34, "sine", 0.004, { from: 62, slide: 0.5, dry: 1 }),
+    noise(t, 1.2, "lowpass", 380, 0.6, 0.1, {}),
+    noise(t, 0.12, "highpass", 3e3, 0.7, 0.05, {}));
+}
+function air(t, dur, v, band) {
+  const s = AC.createBufferSource(),
+    f = AC.createBiquadFilter(),
+    g = AC.createGain(),
+    pn = AC.createStereoPanner ? AC.createStereoPanner() : null;
+  ((s.buffer = NB),
+    (s.loop = !0),
+    (f.type = band ? "bandpass" : "highpass"),
+    (f.frequency.value = band ? rnd(3e3, 4200) : rnd(6500, 8500)),
+    (f.Q.value = band ? 0.5 : 0.6),
+    g.gain.setValueAtTime(5e-4, t),
+    g.gain.linearRampToValueAtTime(v, t + 0.4 * dur),
+    g.gain.linearRampToValueAtTime(5e-4, t + dur),
+    s.connect(f),
+    f.connect(g),
+    pn
+      ? ((pn.pan.value = rnd(-0.5, 0.5)), g.connect(pn), pn.connect(BUS.in))
+      : g.connect(BUS.in),
+    s.start(t, 0.5 * Math.random()),
+    s.stop(t + dur + 0.05));
+}
+
+function snapN(n,d,sc){let m=n+d;for(let i=0;i<12&&!sc.includes(((m%12)+12)%12);i++)m+=d;return m}
+const spb=60/92/4;let tm=null,on=false,nextT=0,lastG=-1;
+function ensure(){if(!AC||!OUT||!NB)return false;if(!IRB){const sr=AC.sampleRate,len=Math.floor(sr*2.2);IRB=AC.createBuffer(2,len,sr);for(let c=0;c<2;c++){const d=IRB.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)*.6}}
+ if(!BUS)BUS=mkBus(.32,.2,spb*3);return true}
+function gain(){if(!BUS)return;const g=on&&!S.mute?2.6:0;if(g!==lastG){lastG=g;BUS.fade.gain.setTargetAtTime(g,AC.currentTime,g?.35:.25)}}
+function tick(){if(!ensure())return;gain();if(!on)return;if(AC.state==='suspended')return;if(nextT<AC.currentTime)nextT=AC.currentTime+.06;
+ while(nextT<AC.currentTime+.3){if(!S.mute)try{lStep(MU.step,nextT,spb)}catch(e){}MU.step++;if(MU.step%128===0)MU.loop++;nextT+=spb}}
+window.LM={start(){if(on)return;on=true;MU.step=0;MU.loop=0;MU.pv=null;MU.bv=null;nextT=0;if(!tm)tm=setInterval(tick,45);tick()},
+ stop(){on=false;tick();setTimeout(()=>{if(!on&&tm){clearInterval(tm);tm=null}},1500)}};
+})();
 const snd=$('#snd');snd.classList.toggle('off',S.mute);
 snd.onclick=()=>{S.mute=!S.mute;snd.classList.toggle('off',S.mute);for(const k in TRK.el)TRK.el[k].muted=S.mute;try{localStorage.setItem('pq_mute',S.mute?'1':'0')}catch(e){}};
 /* ===================== saves (per-browser) ===================== */
