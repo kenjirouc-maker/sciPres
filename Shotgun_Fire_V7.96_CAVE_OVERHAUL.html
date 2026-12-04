@@ -19456,13 +19456,13 @@ updateStoryCards();
 
 /* ---- 12-character.js ---- */
 /* ==========================================================================
-   V7.96 CAVE ENGINE — top-down character.
-   The old sprite was a front-facing doll (hair "up", shirt "down") that spun
-   with the aim, so it ended up upside-down when aiming left. This draws the
-   character as seen from ABOVE in the aim frame (+x = facing): shoulders and
-   clothes behind, head with hair on top, face toward the aim, arms and hands on
-   the weapon, boots trailing behind. Armour/accessories sit where they
-   physically belong, and the face reacts (attack, hurt, joy, worry, blink).
+   V7.96 CAVE ENGINE — hair and clothes placement for the player circle.
+   The player stays a minimalist circle. The old overlay drew hair "up" and the
+   shirt "down" in the aim-rotated frame, so it flipped when aiming left. Here
+   everything is laid out in the aim frame (+x = facing): clothes show as shoulders
+   behind/around the head, hair covers the back of the head, the face looks along
+   the aim, and armour / helmets sit on the head and shoulders. Small expressions
+   (attack, hurt, joy, worry, blink) are drawn on the face only.
    ========================================================================== */
 (function () {
   'use strict';
@@ -19544,11 +19544,6 @@ updateStoryCards();
     else if (t === 4) { ell(g, hx - hr * 0.05, 0, hr * 0.98, hr * 0.3, col, 1.2); for (let i = -3; i <= 3; i++) P(g, [[hx + i * 3.0 - 1.4, -1.4], [hx + i * 3.0, -5.2 + Math.abs(i) * 0.5 - 1], [hx + i * 3.0 + 1.4, -1.4]], col, 0.9), P(g, [[hx + i * 3.0 - 1.4, 1.4], [hx + i * 3.0, 5.2 - Math.abs(i) * 0.5 + 1], [hx + i * 3.0 + 1.4, 1.4]], col, 0.9); ell(g, hx - hr * 0.05, 0, hr * 0.98, hr * 0.28, col, 0); g.strokeStyle = hi; g.lineWidth = 1; g.beginPath(); g.moveTo(hx - hr * 0.8, 0); g.lineTo(hx + hr * 0.6, 0); g.stroke(); }
   }
 
-  function arm(g, x0, y0, x1, y1, col, skin) {
-    g.lineCap = 'round'; g.strokeStyle = INK; g.lineWidth = 6; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
-    g.strokeStyle = col; g.lineWidth = 3.6; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
-  }
-
   function drawChar(g, over, pl) {
     const n = num(pl.radius, 18), now = performance.now(), isLocal = pl === player || !over;
     const ap = appearanceOf(over, pl), skin = SKIN[ap.skin], H = HAIR[ap.hair], Hh = HAIR_HI[ap.hair], C = CLOTH[ap.clothes];
@@ -19562,28 +19557,18 @@ updateStoryCards();
       if (now > X.blinkAt) { X.blinkUntil = now + 130; X.blinkAt = now + 2200 + Math.random() * 3200; }
     }
     const m = mood(pl, isLocal, now), blink = isLocal && now < X.blinkUntil;
-    const held = (typeof inventory !== 'undefined' && isLocal && Array.isArray(inventory)) ? inventory[(typeof activeSlot !== 'undefined' ? activeSlot : 1) - 1] : null;
-    const gun = !!(held && /gun|slugger|scrap|quick|bull|web|side|thrust|power|tetanus|shotty/.test(String(held.id)));
-    const cop = !!pl.copperChestplateEquipped, helm = !!pl.helmetEquipped, chelm = !!pl.copperHelmetEquipped;
-    const runner = !!pl.runnerShoesEquipped, cboots = !!pl.copperBootsEquipped, tooth = !!pl.toothGlovesEquipped;
-    const hx = n * 0.1, hr = n * 0.6, sway = Math.sin(X.phase) * X.moving;
-    const sleeve = cop ? '#bd7138' : C ? C.c : skin;
-
-    // boots trail behind the body, stepping as it moves (drawn only outside the body circle)
-    g.save(); g.beginPath(); g.rect(-n * 2.5, -n * 2.5, n * 5, n * 5); g.arc(0, 0, n - 0.6, 0, TAU, true); g.clip('evenodd');
-    const boot = runner ? '#39a84c' : cboots ? '#c8783d' : '#3b2a1c';
-    for (const sd of [-1, 1]) { const st = sd * sway; ell(g, -n * 0.98 + st * 3.2, sd * n * 0.42, n * 0.34, n * 0.2, boot, 1.3); if (runner) { g.strokeStyle = '#d72304'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(-n * 1.15 + st * 3.2, sd * n * 0.42); g.lineTo(-n * 0.85 + st * 3.2, sd * n * 0.42); g.stroke(); } }
-    g.restore();
-
+        const cop = !!pl.copperChestplateEquipped, helm = !!pl.helmetEquipped, chelm = !!pl.copperHelmetEquipped;
+        const hx = -n * 0.1, hr = n * 0.62;
+    
     g.save(); g.beginPath(); g.arc(0, 0, n - 1, 0, TAU); g.clip();
     circ(g, 0, 0, n, skin, 0);
     // shoulders / torso seen from above
     if (cop) {
-      ell(g, -n * 0.1, 0, n * 0.66, n * 1.02, '#bd7138', 1.6);
+      ell(g, -n * 0.3, 0, n * 0.64, n * 1.05, '#bd7138', 1.6);
       g.strokeStyle = '#f0b37c'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(-n * 0.7, 0); g.lineTo(n * 0.35, 0); g.moveTo(-n * 0.3, -n * 0.62); g.lineTo(-n * 0.3, n * 0.62); g.stroke();
       for (const sd of [-1, 1]) circ(g, -n * 0.1, sd * n * 0.78, 1.1, '#f6d6b6', 0.8);
     } else if (C) {
-      ell(g, -n * 0.12, 0, n * 0.7, n * 1.04, C.c, 1.5);
+      ell(g, -n * 0.3, 0, n * 0.64, n * 1.06, C.c, 1.5);
       g.fillStyle = C.a; g.strokeStyle = C.a;
       if (ap.clothes === 0) { g.fillRect(-n * 0.62, -n * 0.34, n * 0.16, n * 0.68); g.fillRect(-n * 0.34, -n * 0.34, n * 0.1, n * 0.68); for (const sd of [-1, 1]) g.fillRect(-n * 0.2, sd * n * 0.82 - 1.4, n * 0.44, 2.8); }
       else if (ap.clothes === 1) { g.lineWidth = 2.2; g.beginPath(); g.moveTo(-n * 0.7, -n * 0.7); g.lineTo(n * 0.3, n * 0.55); g.stroke(); for (const sd of [-1, 1]) g.fillRect(-n * 0.3, sd * n * 0.8 - 2, n * 0.4, 4); }
@@ -19591,9 +19576,6 @@ updateStoryCards();
       else if (ap.clothes === 3) { for (const sd of [-1, 1]) { ell(g, -n * 0.1, sd * n * 0.78, n * 0.38, n * 0.3, C.a, 1.4); circ(g, -n * 0.1, sd * n * 0.78, 1, '#555', 0.6); } g.strokeStyle = shade(C.c, 0.7); g.lineWidth = 1.3; g.beginPath(); g.moveTo(-n * 0.7, 0); g.lineTo(0, 0); g.stroke(); }
       else if (ap.clothes === 4) { g.lineWidth = 1.8; for (const sd of [-1, 1]) { g.beginPath(); g.moveTo(-n * 0.3, sd * n * 0.55); g.lineTo(n * 0.35, sd * n * 0.8); g.stroke(); } g.fillStyle = shade(C.c, 0.78); g.beginPath(); g.moveTo(-n * 0.82, -n * 0.34); g.lineTo(-n * 0.4, -n * 0.18); g.lineTo(-n * 0.4, n * 0.18); g.lineTo(-n * 0.82, n * 0.34); g.closePath(); g.fill(); g.lineWidth = 1; g.strokeStyle = INK; g.stroke(); }
     }
-    // head
-    circ(g, hx, 0, hr, skin, 1.3);
-    for (const sd of [-1, 1]) ell(g, hx - hr * 0.02, sd * hr * 1.0, 1.6, 2.4, skin, 1);   // ears
     const hairless = H == null;
     if (!helm && !chelm) { if (!hairless) hairStyle(g, ap.hair, hx, hr, H, Hh); else { g.fillStyle = 'rgba(255,255,255,.35)'; g.beginPath(); g.ellipse(hx - hr * 0.35, -hr * 0.35, hr * 0.28, hr * 0.14, -0.6, 0, TAU); g.fill(); } }
     if (helm) {  // leather cap
@@ -19606,23 +19588,11 @@ updateStoryCards();
       g.fillStyle = '#251208'; g.beginPath(); g.ellipse(hx + hr * 0.72, 0, 1.6, hr * 0.52, 0, 0, TAU); g.fill();   // visor slit
       m !== 'neutral' || true; g.strokeStyle = '#f0b37c'; g.lineWidth = 1; g.beginPath(); g.arc(hx - 0.4, 0, hr * 1.02, -0.9, 0.9); g.stroke();
     }
-    if (!chelm) face(g, hx, hr, m, blink, 1);
+    if (!chelm) face(g, n * 0.2, n * 0.67, m, blink, 1);
     g.restore();
     // outline of the whole body
     g.strokeStyle = INK; g.lineWidth = 1; g.beginPath(); g.arc(0, 0, n - 1, 0, TAU); g.stroke();
 
-    // arms + hands on the weapon
-    const hand = (x, y, big) => { circ(g, x, y, big, tooth ? '#e8e8e4' : skin, 1.3); if (tooth) { g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 0.7; for (const k of [-1, 0, 1]) { g.beginPath(); g.moveTo(x + big - 0.3, y + k * 1.6 - 0.9); g.lineTo(x + big + 1.7, y + k * 1.6); g.lineTo(x + big - 0.3, y + k * 1.6 + 0.9); g.closePath(); g.fill(); g.stroke(); } } };
-    const wob = sway * 1.2;
-    if (gun) {
-      arm(g, n * 0.1, n * 0.78, 15.5, 8.2, sleeve, skin); arm(g, n * 0.2, -n * 0.7, 26, 3.6, sleeve, skin);
-      hand(15.8 , 8.4, 3.1); hand(26.5, 3.6, 3.1);
-    } else if (held && held.id === 'dynamite') {
-      arm(g, n * 0.1, n * 0.78, 17, 4, sleeve, skin); arm(g, n * 0.1, -n * 0.78, 17, -2, sleeve, skin); hand(17.5, 4, 3.1); hand(17.5, -2.4, 3.1);
-    } else {
-      arm(g, n * 0.1, n * 0.8, n * 0.62 + wob, n * 0.74, sleeve, skin); arm(g, n * 0.1, -n * 0.8, n * 0.62 - wob, -n * 0.74, sleeve, skin);
-      hand(n * 0.74 + wob, n * 0.76, 3); hand(n * 0.74 - wob, -n * 0.76, 3);
-    }
   }
 
   CE.character = { drawChar };
