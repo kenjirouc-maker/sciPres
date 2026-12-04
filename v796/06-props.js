@@ -544,6 +544,7 @@
         drawChest(g, k, i, kind, t, (!k.opened || !chestEmpty(k)) ? near : 0);
         if (!k.opened) addLight(k.x, k.y, 190, 0.5, [255, 214, 120]);
       });
+      if (CE.drawGroundItems) CE.drawGroundItems(g, c, inV, t, addLight);
       if (inV(0, 125, 260)) drawExit(g, kind, t);
       addLight(0, 125, 480, 0.8, ACCENT[kind], 0.3);
       addLight(-82, 100, 260, 0.8, [255, 160, 70]); addLight(82, 100, 260, 0.8, [255, 160, 70]);
