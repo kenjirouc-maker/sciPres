@@ -34,11 +34,6 @@
     R(g, -30, -22, 60, 46, '#b98a4e', 2.5, 2);                 // counter
     for (let i = 1; i < 4; i++) L(g, -30, -22 + i * 11.5, 30, -22 + i * 11.5, 'rgba(70,45,15,.45)', 1);
     R(g, -30, -22, 60, 10, '#7a5426', 0); R(g, -30, -22, 60, 46, null, 2.5, 2);
-    // goods on the counter
-    E(g, -17, 6, 6, 6, '#c93f3a', 1.8); E(g, -18.5, 4.5, 1.6, 1.4, 'rgba(255,255,255,.6)', 0); L(g, -17, 0, -15, -3, '#3f7a2a', 1.6);
-    R(g, -6, -1, 8, 15, '#3f9aa8', 1.8, 2); R(g, -4, -5, 4, 5, '#d9d2bd', 1.5);
-    E(g, 12, 8, 7, 7, '#e0a526', 1.8); E(g, 12, 8, 3.5, 3.5, null, 1.2);
-    const tw = 0.5 + 0.5 * Math.sin(t * 2.4); g.strokeStyle = 'rgba(255,255,255,' + (0.4 + tw * 0.5) + ')'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(9, 5); g.lineTo(13, 5); g.moveTo(11, 3); g.lineTo(11, 7); g.stroke();
     // striped awning
     const aw = Math.sin(t * 1.4) * 0.8;
     for (let i = 0; i < 6; i++) { g.beginPath(); g.rect(-30 + i * 10, -34 + aw * 0.3, 10, 18); g.fillStyle = i % 2 ? '#f4f0e2' : '#2f6fd0'; g.fill(); }
@@ -107,7 +102,31 @@
     label(g, 'ANVIL', o.x, o.y - 26);
   }
 
-  const T = { merchant, campfire, workbench, furnace, anvil };
+  function grinder(g, o) {
+    const t = performance.now() / 1000, r = o.radius || 34, run = (typeof o.__ceRun === 'number' && o.__ceRun > performance.now()) ? 1 : 0;
+    g.save(); g.translate(o.x, o.y); g.lineJoin = 'round'; g.lineCap = 'round';
+    E(g, 5, 8, 40, 30, 'rgba(0,0,0,.22)', 0);
+    R(g, -26, 6, 52, 22, '#6a737b', 3, 2);                               // base plate
+    for (const x of [-20, 20]) E(g, x, 17, 2.4, 2.4, '#b2bcc5', 1.4);
+    // hopper (funnel seen from above)
+    g.beginPath(); g.moveTo(-22, -4); g.lineTo(22, -4); g.lineTo(14, -26); g.lineTo(-14, -26); g.closePath(); g.fillStyle = '#8a929a'; g.fill(); g.lineWidth = 3; g.strokeStyle = INK; g.stroke();
+    g.beginPath(); g.moveTo(-12, -24); g.lineTo(12, -24); g.lineTo(16, -6); g.lineTo(-16, -6); g.closePath(); g.fillStyle = '#2a2f34'; g.fill();
+    g.save(); g.beginPath(); g.rect(-12, -24, 24, 20); g.clip();
+    for (let i = 0; i < 4; i++) { const a = t * (run ? 7 : 1.2) + i * 1.57; E(g, Math.cos(a) * 6, -14 + Math.sin(a) * 4, 4, 2.4, i % 2 ? '#aab4bc' : '#717b84', 1.2, a); }
+    g.restore();
+    L(g, -20, -5, -14, -25, 'rgba(255,255,255,.45)', 1.6);
+    // body + gauge
+    R(g, -22, -4, 44, 12, '#717b84', 2.5, 2); R(g, -22, -4, 44, 4, '#aab4bc', 0);
+    R(g, -22, -4, 44, 12, null, 2.5, 2);
+    E(g, -10, 2, 3.4, 3.4, '#f4f4f4', 1.6); L(g, -10, 2, -10 + Math.cos(t * (run ? 9 : 0.8)) * 2.6, 2 + Math.sin(t * (run ? 9 : 0.8)) * 2.6, '#c93f3a', 1.2);
+    // spout + crank handle
+    R(g, 20, 8, 12, 8, '#4a4f55', 2.2, 1); E(g, 30, 18, 4, 3, '#7a1f1f', 1.4);
+    const ca = t * (run ? 8 : 0.6);
+    E(g, 26, -10, 5, 5, '#4a4f55', 2); L(g, 26, -10, 26 + Math.cos(ca) * 13, -10 + Math.sin(ca) * 13, INK, 4.4); L(g, 26, -10, 26 + Math.cos(ca) * 13, -10 + Math.sin(ca) * 13, '#aab4bc', 2); E(g, 26 + Math.cos(ca) * 13, -10 + Math.sin(ca) * 13, 3.6, 3.6, '#c93f3a', 1.8);
+    g.restore(); label(g, 'GRINDER', o.x, o.y - r - 6);
+  }
+
+  const T = { grinder, base: grinder, merchant, campfire, workbench, furnace, anvil };
   CE.drawInteractable = function (g, o) {
     const f = T[o && o.type]; if (!f || bad[o.type] || !window.SF || !SF.on) return false;
     try { f(g, o); return true; } catch (e) { bad[o.type] = 1; console.warn('V7.96 station art disabled', o.type, e); try { g.restore(); } catch (_) { } return false; }
