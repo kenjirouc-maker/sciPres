@@ -59,6 +59,7 @@
           if (!b || seen.has(b)) continue; seen.add(b);
           if (b.__sfMPRemote || !isFinite(b.x) || Math.hypot(b.x - player.x, b.y - player.y) > 80) continue;
           const ang = Math.atan2(b.vy, b.vx);
+          try { CE.setExpr && CE.setExpr('attack', 380); } catch (_) { }
           if (!fl.some(f => f.k === 'flash' && f.life > f.max - 0.03)) muzzle(player.x + Math.cos(ang) * 38, player.y + Math.sin(ang) * 38 + 2, ang);
         }
       }
