@@ -34,6 +34,7 @@
       let out;
       try { out = prev.apply(this, arguments); }
       finally {
+        try { if (CE.tunnelAction) CE.tunnelAction(c); } catch (_) { }
         try { CE.postDraw(c, dt); } catch (e) { if (!warnedDraw++) console.warn('V7.96 postDraw', e); }
         camera.x -= sx; camera.y -= sy;
       }
@@ -93,7 +94,7 @@
       let blocked = false;
       for (const e of (typeof entities !== 'undefined' ? entities : [])) if (e && e.hp > 0 && Math.hypot(e.x - c.x - k.x, e.y - c.y - k.y) < 300) { blocked = true; break; }
       if (blocked) continue;
-      for (const w of c.explodableWalls || []) if (w && !w.tunnelWall && w.pocketIndex === i) { w.holes = []; w.cracked = false; w.reformAt = t; }
+      for (const w of c.explodableWalls || []) if (w && !w.tunnelWall && w.pocketIndex === i) { w.holes = []; w.cracked = false; w.destroyed = false; w.broken = false; w.opened = false; w.reformAt = t; }
       for (const v of c.copperVeins || []) if (v && v.pocketIndex === i) v.looted = false;
       k.opened = false; delete k.emptiedAt; k.loot = rollLoot();
       try { scatterCaveLoot(k); } catch (_) { k.slots = new Array(10).fill(null); }

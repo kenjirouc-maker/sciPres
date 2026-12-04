@@ -104,11 +104,59 @@
     });
     if (typeof window.__sfV546EnterConnectedCave === 'function') {
       const p = window.__sfV546EnterConnectedCave;
+      CE.legacyEnterTunnel = p;
       window.__sfV546EnterConnectedCave = function (e, t) {
-        try { if (t && caves[t.targetCaveIndex]) ensure(caves[t.targetCaveIndex], t.targetCaveIndex); } catch (_) { }
-        const out = p.apply(this, arguments);
-        try { const c = activeCave(); if (out && isCE(c)) onEnter(c, activeCaveIndex); } catch (_) { }
-        return out;
+        if (!isCE(e)) return p.apply(this, arguments);
+        return CE.enterTunnel(e, t);
+      };
+    }
+  }
+
+  /* ---------------------------------------------------- tunnel travel (portals) */
+  const gone = w => !!(w && ((w.holes && w.holes.length > 0) || w.destroyed || w.broken || w.opened));
+  function tunnelOpen(c, t) {
+    const walls = (c.tunnelWalls || []).filter(w => w && w.edgeId === t.edgeId && w.edgeSide === t.edgeSide);
+    return walls.length >= 4 && walls.every(gone);
+  }
+  CE.tunnelOpen = tunnelOpen;
+  CE.enterTunnel = function (c, t) {
+    if (!caveInterior || !t || c !== caves[activeCaveIndex] || !t.end) return false;
+    if (!tunnelOpen(c, t)) return false;
+    if (Math.hypot(player.x - (c.x + num(t.end.x)), player.y - (c.y + num(t.end.y))) > 230) return false;
+    const ti = t.targetCaveIndex, tc = caves[ti];
+    if (!tc) return false;
+    ensure(tc, ti);
+    // the far side of an opened tunnel is open as well
+    const r = (tc.tunnels || []).find(o => o && o.edgeId === t.edgeId && o.edgeSide === (t.edgeSide === 'a' ? 'b' : 'a'));
+    if (!r) return false;
+    for (const w of (tc.tunnelWalls || [])) if (w && w.edgeId === t.edgeId && w.edgeSide === r.edgeSide) { w.cracked = true; w.destroyed = true; w.broken = true; w.opened = true; w.oreLooted = true; w.oreDropReleased = true; w.holes = []; }
+    for (const b of r.blockers || []) { b.cracked = true; b.destroyed = true; b.broken = true; b.opened = true; b.oreLooted = true; b.oreDropReleased = true; b.holes = []; }
+    for (const v of (tc.tunnelOreVeins || [])) if (v && String(v.wallKey).indexOf(':' + t.edgeId + ':' + r.edgeSide + ':') >= 0) v.looted = true;
+    const core = window.__sfV546EnterConnectedCaveCore;
+    const ok = typeof core === 'function' ? !!core(c, t) : false;
+    if (ok) {
+      // the legacy mirror copies the source flags; the far end of an opened tunnel is always fully open
+      const open = w => { if (!w) return; w.cracked = true; w.destroyed = true; w.broken = true; w.opened = true; w.oreLooted = true; w.oreDropReleased = true; if (w.blockerRole === 'cave_portal') w.holes = [{ u: 0, w: Math.max(160, num(w.length, 272)) + 40 }]; else w.holes = []; };
+      for (const w of (tc.tunnelWalls || [])) if (w && w.edgeId === t.edgeId && w.edgeSide === r.edgeSide) open(w);
+      for (const b of r.blockers || []) open(b);
+      open(r.portalBlocker);
+    }
+    try { const nc = activeCave(); if (ok && isCE(nc)) onEnter(nc, activeCaveIndex); } catch (_) { }
+    return ok;
+  };
+  // the "ENTER TUNNEL" action replaces the legacy one for V7.96 caves
+  CE.tunnelAction = tunnelAction;
+  function tunnelAction(c) {
+    if (typeof actionBtn === 'undefined' || !actionBtn) return;
+    const nearExit = Math.hypot(player.x - c.x, player.y - (c.y + 125)) < 125;
+    let best = null, bd = Infinity;
+    for (const t of c.tunnels || []) { if (!t || !t.end) continue; const d = Math.hypot(player.x - (c.x + num(t.end.x)), player.y - (c.y + num(t.end.y))); if (d < bd) { bd = d; best = t; } }
+    if (!nearExit && best && bd <= 225 && tunnelOpen(c, best)) {
+      actionBtn.style.display = 'block'; actionBtn.innerText = 'ENTER TUNNEL'; actionBtn.__sfV546TunnelAction = true;
+      actionBtn.onclick = function (ev) {
+        if (ev && ev.stopPropagation) ev.stopPropagation();
+        try { initAudio(); } catch (_) { }
+        if (!CE.enterTunnel(c, best)) { try { showToast('The tunnel is blocked or too far away. Clear the blockers and approach the open passage.', 1800); } catch (_) { } }
       };
     }
   }
@@ -128,6 +176,7 @@
   const V = 112; // minimum blast opening used by the legacy blockers
   function collideRectHoles(w, p, rad) {
     // rotated rectangle (tunnel blockers) or axis rect (EXW), with blasted holes
+    if (w.destroyed || w.broken || w.opened) return false;      // legacy "fully blasted" flags: nothing left to collide with
     const wx = num(w.x), wy = num(w.y);
     if (w.tunnelWall) {
       const L = Math.max(160, num(w.length, 300)), T = Math.max(60, num(w.thickness, 100));
@@ -201,13 +250,13 @@
       if (os) for (let i = 0; i < os.length; i++) {
         const o = os[i]; if (!o || o.looted) continue;
         const dx = p.x - o.x, dy = p.y - o.y, rr = num(o.radius, 50) * 0.92 + rad, d2 = dx * dx + dy * dy;
-        if (d2 < rr * rr) { const d = Math.sqrt(d2) || 1, k = rr - d + 0.5; p.x += dx / d * k; p.y += dy / d * k; hit = true; }
+        if (d2 < rr * rr) { const d = Math.sqrt(d2) || 1, k = rr - d + 0.5; if (d2 < 1e-6) p.x += k; else { p.x += dx / d * k; p.y += dy / d * k; } hit = true; }
       }
       const ch = c.chests;
       if (ch) for (let i = 0; i < ch.length; i++) {
         const k = ch[i]; if (!k) continue;
         const dx = p.x - k.x, dy = p.y - k.y, rr = (k.opened ? 34 : 44) + rad - 14, d2 = dx * dx + dy * dy;
-        if (d2 < rr * rr) { const d = Math.sqrt(d2) || 1, kk = rr - d + 0.5; p.x += dx / d * kk; p.y += dy / d * kk; hit = true; }
+        if (d2 < rr * rr) { const d = Math.sqrt(d2) || 1, kk = rr - d + 0.5; if (d2 < 1e-6) p.y += kk; else { p.x += dx / d * kk; p.y += dy / d * kk; } hit = true; }
       }
       if (pushOut(R, p, rad)) hit = true;
       if (!hit) break;
@@ -250,6 +299,7 @@
           CE._t = (CE._t || 0) + num(dt, 0.016);
           if (CE._t > 1.25) { CE._t = 0; ensure(c, activeCaveIndex); }
           if (CE.tickRecycle) CE.tickRecycle(num(dt, 0.016));
+          tunnelAction(c);
         }
       } catch (e) { if (!CE._warnU) { CE._warnU = 1; console.warn('V7.96 update', e); } }
       return out;

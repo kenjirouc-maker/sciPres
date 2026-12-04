@@ -294,15 +294,19 @@
     for (const k of props) if (oldObj[k] !== undefined) newObj[k] = oldObj[k];
   }
 
-  function sigOf(c) {
+  // order-independent: legacy passes reorder arrays, which must not look like data loss
+  function sigStr(c) {
     const f = a => (Array.isArray(a) ? a.length : -1);
-    let s = f(c.oreStones) + '|' + f(c.chests) + '|' + f(c.explodableWalls) + '|' + f(c.tunnelWalls) + '|' + f(c.tunnels) + '|' + f(c.copperVeins) + '|';
-    for (const o of c.oreStones || []) if (o) s += (o.key || '') + ':' + Math.round(num(o.x)) + ',' + Math.round(num(o.y)) + ',' + o.type + ';';
-    for (const o of c.chests || []) if (o) s += Math.round(num(o.x)) + ',' + Math.round(num(o.y)) + ';';
-    for (const o of c.explodableWalls || []) if (o) s += (o.key || '') + ':' + Math.round(num(o.x)) + ',' + Math.round(num(o.y)) + ';';
-    for (const t of c.tunnels || []) if (t) s += (t.edgeId || '') + (t.edgeSide || '') + ':' + t.targetCaveIndex + ',' + (t.path ? t.path.length : 0) + ';';
-    return String(hash32(s)) + ':' + s.length;
+    const head = f(c.oreStones) + '|' + f(c.chests) + '|' + f(c.explodableWalls) + '|' + f(c.tunnelWalls) + '|' + f(c.tunnels) + '|' + f(c.copperVeins) + '|';
+    const parts = [];
+    for (const o of c.oreStones || []) if (o) parts.push('o' + (o.key || '') + ':' + Math.round(num(o.x)) + ',' + Math.round(num(o.y)) + ',' + o.type);
+    for (const o of c.chests || []) if (o) parts.push('c' + Math.round(num(o.x)) + ',' + Math.round(num(o.y)));
+    for (const o of c.explodableWalls || []) if (o) parts.push('w' + (o.key || '') + ':' + Math.round(num(o.x)) + ',' + Math.round(num(o.y)));
+    for (const t of c.tunnels || []) if (t) parts.push('t' + (t.edgeId || '') + (t.edgeSide || '') + ':' + t.targetCaveIndex + ',' + (t.path ? t.path.length : 0));
+    parts.sort();
+    return head + parts.join(';');
   }
+  function sigOf(c) { const s = sigStr(c); return String(hash32(s)) + ':' + s.length; }
 
   function fillLegacy(c, idx, spec, preserve) {
     const R = rng(spec.seed ^ 0xA11CE);
@@ -431,5 +435,5 @@
     return c;
   }
 
-  Object.assign(CE, { roomPoly, stripPoly, getRaster, sdfAt, gradAt, pushOut, floorPointNear, segmentBlocked, fillLegacy, sigOf, keyPoints, auditReach, RASTERS, portalExtension });
+  Object.assign(CE, { roomPoly, stripPoly, getRaster, sdfAt, gradAt, pushOut, floorPointNear, segmentBlocked, fillLegacy, sigOf, sigStr, keyPoints, auditReach, RASTERS, portalExtension });
 })();

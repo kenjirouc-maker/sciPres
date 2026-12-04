@@ -238,7 +238,26 @@
     return false;
   }
 
+  /* what is left of a blasted wall: a low, scattered line of rubble */
+  const wallGone = w => !!(w && (w.destroyed || w.broken || w.opened));
+  function drawDebris(g, w, kind, brick) {
+    const L = Math.max(120, num(w.length, 300)), T = Math.max(40, num(w.thickness, 90));
+    const B = (brick ? BRICK : RUBBLE)[kind], Rn = rng(hash32('deb' + String(w.key)));
+    const horiz = brick ? w.side === 'h' : true;
+    g.save(); g.translate(num(w.x), num(w.y)); if (!brick) g.rotate(num(w.angle));
+    const n = Math.round(L / 14);
+    for (let i = 0; i < n; i++) {
+      const u = (Rn() - 0.5) * L * 0.92, v = (Rn() - 0.5) * T * 0.7, s = 3 + Rn() * 6, a = Rn() * TAU;
+      const x = horiz ? u : v, y = horiz ? v : u;
+      g.beginPath();
+      for (let k = 0; k < 5; k++) { const aa = a + k * TAU / 5, rr = s * (0.7 + Rn() * 0.5); const px = x + Math.cos(aa) * rr, py = y + Math.sin(aa) * rr * 0.8; k ? g.lineTo(px, py) : g.moveTo(px, py); }
+      g.closePath(); g.fillStyle = B.f[(Rn() * 4) | 0]; g.fill(); ink(g, 1.5); g.stroke();
+    }
+    g.restore();
+  }
+
   function drawBrickWall(g, w, kind, t) {
+    if (wallGone(w)) { drawDebris(g, w, kind, true); return; }
     let st = WM.get(w);
     if (!st) { st = {}; WM.set(w, st); }
     if (!st.bk || st.bk.L !== num(w.length, 440) || st.bk.T !== num(w.thickness, 64)) st.bk = buildBlocks(w, kind, false);
@@ -339,6 +358,7 @@
 
   /* ------------------------------------------------------ tunnel blockers */
   function drawRubbleBlocker(g, w, kind, t) {
+    if (wallGone(w)) { drawDebris(g, w, kind, false); return; }
     let st = WM.get(w); if (!st) { st = {}; WM.set(w, st); }
     if (!st.bk || st.bk.L !== num(w.length, 300)) st.bk = buildBlocks(w, kind, 'boulder');
     const bk = st.bk, B = RUBBLE[kind], holes = w.holes || [];
@@ -364,6 +384,7 @@
     g.restore();
   }
   function drawPortalBlocker(g, w, kind, t) {
+    if (wallGone(w)) { drawDebris(g, Object.assign({}, w, { key: w.key, length: Math.max(160, num(w.length, 340)), thickness: Math.max(50, num(w.thickness, 92)) }), kind, false); return; }
     let st = WM.get(w); if (!st) { st = {}; WM.set(w, st); }
     const L = Math.max(160, num(w.length, 340)), T = Math.max(50, num(w.thickness, 92)), holes = w.holes || [];
     if (!st.bk || st.bk.L !== L) st.bk = buildBlocks(Object.assign({}, w, { length: L, thickness: T }), kind, true);
@@ -514,7 +535,7 @@
       }
       for (const w of c.tunnelWalls || []) {
         if (!w || !inV(num(w.x), num(w.y), 200)) continue;
-        if (w.blockerRole === 'cave_portal') { drawPortalBlocker(g, w, kind, t); if (!(w.holes && w.holes.length)) addLight(w.x, w.y, 230, 0.55, ACCENT[kind]); }
+        if (w.blockerRole === 'cave_portal') { drawPortalBlocker(g, w, kind, t); if (!wallGone(w) && !(w.holes && w.holes.length)) addLight(w.x, w.y, 230, 0.55, ACCENT[kind]); }
         else drawRubbleBlocker(g, w, kind, t);
       }
       c.chests && c.chests.forEach((k, i) => {
