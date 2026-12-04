@@ -29,7 +29,7 @@
       '<div class="btn" id="sf796-st-close" style="width:100%;margin:6px 0 0;background:#f0f0f0">CLOSE</div>';
     document.body.appendChild(overlay); document.body.appendChild(root);
     ghost = document.createElement('div');
-    ghost.style.cssText = 'position:fixed;display:none;z-index:300;pointer-events:none;width:46px;height:46px;border:3px solid #111;background:#fffdf6;box-shadow:3px 3px 0 #111;align-items:center;justify-content:center;transform:translate(-50%,-50%) scale(1.08)';
+    ghost.style.cssText = 'position:fixed;display:none;z-index:300;pointer-events:none;width:46px;height:46px;border:3px solid #111;background:#fff;box-shadow:3px 3px 0 #111;align-items:center;justify-content:center;transform:translate(-50%,-50%) scale(1.08)';
     document.body.appendChild(ghost);
     $('sf796-st-close').onclick = close; overlay.onclick = close;
     $('sf796-st-all').onclick = () => { if (!state) return; for (const e of state.entries) take(e, true); finish(); };
