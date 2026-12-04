@@ -87,36 +87,34 @@
 
   /* ------------------------------------------------------------ tier 2 */
   function drawTier2(c, w, h) {
-    const cx = w / 2, bx = 28, bw = 84, by = 56, bh = 30, lidTop = 24;
-    shadow(c, cx, by + bh + 4, 50);
-    /* plinth */
-    c.fillStyle = PAPER; c.lineWidth = 2.4; c.fillRect(bx - 5, by + bh, bw + 10, 6); c.strokeRect(bx - 5, by + bh, bw + 10, 6);
-    hatch(c, [[bx - 5, by + bh], [bx + bw + 5, by + bh], [bx + bw + 5, by + bh + 6], [bx - 5, by + bh + 6]], 3, 1);
-    /* body */
-    c.fillStyle = PAPER; c.lineWidth = 2.8; c.fillRect(bx, by, bw, bh); c.strokeRect(bx, by, bw, bh);
-    /* domed lid */
-    c.beginPath(); c.moveTo(bx, by); c.lineTo(bx, by - 8); c.quadraticCurveTo(bx + 4, lidTop, cx, lidTop); c.quadraticCurveTo(bx + bw - 4, lidTop, bx + bw, by - 8); c.lineTo(bx + bw, by); c.closePath(); c.fillStyle = PAPER; c.fill(); c.lineWidth = 2.8; c.stroke();
-    /* lid ribs (planks following the dome) */
-    c.lineWidth = 1.2; [-18, 18].forEach(o => { c.beginPath(); c.moveTo(cx + o * 1.9, by); c.quadraticCurveTo(cx + o * 1.7, lidTop + 6, cx + o * .5, lidTop + .6); c.stroke(); });
-    /* iron bands: solid black with rivets */
+    const x0 = 29, y0 = 42, bw = 62, bh = 40, d = 20, e = 15;
+    shadow(c, x0 + (bw + d) / 2, y0 + bh + 4, 46);
+    const b = box(c, x0, y0, bw, bh, d, e);
     c.fillStyle = INK;
-    [bx + 8, bx + bw - 16].forEach(x => { c.fillRect(x, by - 7, 8, bh + 7); });
-    c.fillRect(bx, by - 2, bw, 5);                              /* lid/body seam */
-    c.fillRect(cx - 4, lidTop, 8, by - lidTop);                 /* centre strap over the dome */
-    c.fillRect(bx, by + bh - 7, bw, 3);                         /* low band */
-    /* rivets on bands */
-    c.fillStyle = PAPER; [bx + 12, bx + bw - 12].forEach(x => [by + 10, by + 20].forEach(y => { c.beginPath(); c.arc(x, y, 1.3, 0, 7); c.fill(); }));
-    /* corner caps */
-    c.fillStyle = INK; [[bx - 2, by - 2], [bx + bw - 7, by - 2], [bx - 2, by + bh - 7], [bx + bw - 7, by + bh - 7]].forEach(p => c.fillRect(p[0], p[1], 9, 9));
+    /* two iron straps wrap the front, the lid and run on over the top */
+    [x0 + 11, x0 + bw - 19].forEach(sx => {
+      c.fillRect(sx, y0, 8, bh);
+      poly(c, [[sx, y0], [sx + 8, y0], [sx + 8 + d, y0 - e], [sx + d, y0 - e]], true, false);
+    });
+    /* band round the side + low band on the front */
+    poly(c, [[x0 + bw, y0 + bh * .55], [x0 + bw + d, y0 + bh * .55 - e], [x0 + bw + d, y0 + bh * .55 - e + 7], [x0 + bw, y0 + bh * .55 + 7]], true, false);
+    c.fillRect(x0, y0 + bh - 8, bw, 4);
+    /* raised lid rim: double line across the front, white gap between */
+    c.fillRect(x0, y0 + 9, bw, 3); c.fillStyle = PAPER; c.fillRect(x0 + 8, y0 + 9, 3, 3); c.fillRect(x0 + bw - 19, y0 + 9, 3, 3);
+    c.strokeStyle = INK; c.lineWidth = 1.4; line(c, x0, y0 + 15, x0 + bw, y0 + 15); line(c, x0 + bw, y0 + 9, x0 + bw + d, y0 + 9 - e); line(c, x0 + bw, y0 + 12, x0 + bw + d, y0 + 12 - e);
+    /* rivets on the straps */
+    c.fillStyle = PAPER; [x0 + 15, x0 + bw - 15].forEach(x => [y0 + 22, y0 + 32].forEach(y => { c.beginPath(); c.arc(x, y, 1.3, 0, 7); c.fill(); }));
+    /* corner caps with bolts */
+    c.fillStyle = INK; [[x0 - 1, y0 - 1], [x0 + bw - 9, y0 - 1], [x0 - 1, y0 + bh - 9], [x0 + bw - 9, y0 + bh - 9]].forEach(p => c.fillRect(p[0], p[1], 10, 10));
+    c.fillStyle = PAPER; [[x0 + 4, y0 + 4], [x0 + bw - 4, y0 + 4], [x0 + 4, y0 + bh - 4], [x0 + bw - 4, y0 + bh - 4]].forEach(p => { c.beginPath(); c.arc(p[0], p[1], 1.5, 0, 7); c.fill(); });
     /* diamond lock plate with spark */
-    c.fillStyle = PAPER; c.lineWidth = 2.4; poly(c, [[cx, by - 2], [cx + 13, by + 12], [cx, by + 26], [cx - 13, by + 12]], true);
-    c.fillStyle = INK; poly(c, [[cx, by + 3], [cx + 8, by + 12], [cx, by + 21], [cx - 8, by + 12]], true, false);
-    spark(c, cx, by + 12, 5.5, 1.6); c.strokeStyle = PAPER; spark(c, cx, by + 12, 5.5, 1.6); c.strokeStyle = INK;
-    c.fillStyle = INK; c.beginPath(); c.arc(cx, by + 12, 1.6, 0, 7); c.fill();
-    /* glints */
-    spark(c, 18, 28, 4.2, 1.5); spark(c, 124, 36, 3.2, 1.3); spark(c, 112, 16, 2.4, 1.1); spark(c, 24, 58, 2.2, 1);
-    /* TIER II plate */
-    c.font = 'bold 8px monospace'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = INK; c.fillText('II', cx, by + bh + 3.5 - 0.5);
+    const cx = x0 + bw / 2, cy = y0 + bh / 2 + 3;
+    c.fillStyle = PAPER; c.lineWidth = 2.4; c.strokeStyle = INK; poly(c, [[cx, cy - 13], [cx + 12, cy], [cx, cy + 13], [cx - 12, cy]], true);
+    c.fillStyle = INK; poly(c, [[cx, cy - 8], [cx + 7.5, cy], [cx, cy + 8], [cx - 7.5, cy]], true, false);
+    c.strokeStyle = PAPER; spark(c, cx, cy, 5, 1.5); c.strokeStyle = INK;
+    /* spark on the lid */
+    spark(c, x0 + d + bw / 2 + 2, y0 - e / 2 - 1, 3.2, 1.3);
+    spark(c, 18, 32, 4, 1.5); spark(c, 124, 40, 3, 1.3); spark(c, 114, 16, 2.3, 1.1); spark(c, 22, 66, 2.2, 1);
   }
 
   /* ------------------------------------------------------------ minion */
