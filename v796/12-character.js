@@ -47,8 +47,24 @@
   const circ = (g, x, y, r, fill, lw) => { g.beginPath(); g.arc(x, y, r, 0, TAU); if (fill) { g.fillStyle = fill; g.fill(); } if (lw !== 0) { g.lineWidth = lw || 1.2; g.strokeStyle = INK; g.stroke(); } };
   const ell = (g, x, y, rx, ry, fill, lw, rot) => { g.beginPath(); g.ellipse(x, y, rx, ry, rot || 0, 0, TAU); if (fill) { g.fillStyle = fill; g.fill(); } if (lw !== 0) { g.lineWidth = lw || 1.2; g.strokeStyle = INK; g.stroke(); } };
 
-  function mood(pl, isLocal, now) {
-    if (!isLocal) return 'neutral';
+  /* remote players: same faces, driven by what the network tells us (hp changes, their shots / melee) */
+  const RX = new Map();
+  function rxOf(pid) { let r = RX.get(pid); if (!r) { r = { hp: null, hurt: 0, attack: 0, happy: 0, blinkAt: 0, blinkUntil: 0 }; RX.set(pid, r); if (RX.size > 12) RX.delete(RX.keys().next().value); } return r; }
+  CE.remoteAct = (pid, k, ms) => { try { const r = rxOf(String(pid)); r[k] = Math.max(r[k], performance.now() + ms); } catch (_) { } };
+  function rxTick(pl, now) {
+    const r = rxOf(String(pl.__pid)), hp = num(pl.hp, 100);
+    if (r.hp != null) { if (hp < r.hp - 0.4) r.hurt = now + 520; else if (hp > r.hp + 2) r.happy = now + 700; }
+    r.hp = hp;
+    const ma = pl.__sfMeleeAnim; if (ma && ma.elapsed != null && num(ma.elapsed) < num(ma.duration, 0.4)) r.attack = Math.max(r.attack, now + 120);
+    if (now > r.blinkAt) { r.blinkUntil = now + 130; r.blinkAt = now + 2200 + Math.random() * 3200; }
+    return r;
+  }
+  function mood(pl, isLocal, now, rx) {
+    if (!isLocal) {
+      if (!rx) return 'neutral';
+      if (now < rx.hurt) return 'hurt'; if (now < rx.attack) return 'attack'; if (now < rx.happy) return 'happy';
+      return num(pl.hp, 100) < num(pl.maxHp, 100) * 0.28 ? 'worried' : 'neutral';
+    }
     if (now < X.hurt) return 'hurt';
     if (now < X.attack) return 'attack';
     if (now < X.happy) return 'happy';
@@ -99,7 +115,8 @@
       const ma = pl.__sfMeleeAnim; if (ma && ma.elapsed != null && num(ma.elapsed) < num(ma.duration, 0.4)) CE.setExpr('attack', 120);
       if (now > X.blinkAt) { X.blinkUntil = now + 130; X.blinkAt = now + 2200 + Math.random() * 3200; }
     }
-    const m = mood(pl, isLocal, now), blink = isLocal && now < X.blinkUntil;
+    const rx = !isLocal && pl.__pid ? rxTick(pl, now) : null;
+    const m = mood(pl, isLocal, now, rx), blink = isLocal ? now < X.blinkUntil : !!(rx && now < rx.blinkUntil);
         const cop = !!pl.copperChestplateEquipped, helm = !!pl.helmetEquipped, chelm = !!pl.copperHelmetEquipped;
         const hx = -n * 0.1, hr = n * 0.62;
     
