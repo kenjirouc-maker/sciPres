@@ -93,6 +93,10 @@
       });
     }
     wrapGlobal('enterCave', prev => function (i) {
+      // make sure lazily-created snow / desert caves exist and are complete before the legacy entry guards look at them
+      try { if (typeof window.__sfEnsureExtraSnowCaves === 'function') window.__sfEnsureExtraSnowCaves(); } catch (_) { }
+      try { if (typeof window.__sfV713EnsureDesertCaves === 'function') window.__sfV713EnsureDesertCaves(); } catch (_) { }
+      try { ensureAll(); } catch (_) { }
       try { const c = caves[i]; if (c) { ensure(c, i); } } catch (e) { console.warn(e); }
       const out = prev.apply(this, arguments);
       try { const c = caves[i]; if (isCE(c) && caveInterior && activeCaveIndex === i) { onEnter(c, i); } } catch (e) { console.warn('V7.96 enter', e); }
