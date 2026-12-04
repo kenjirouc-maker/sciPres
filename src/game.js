@@ -117,7 +117,7 @@ function bodyDraw(g,o){const st=()=>g.stroke(),line=(...p)=>{g.beginPath();g.mov
   else{g.beginPath();g.moveTo(-6,16);g.quadraticCurveTo(0,e==='a'?14:23,6,16);g.stroke()}
   g.lineWidth=2.2;if(e==='a'){line(-15,-3,-5,1);line(15,-3,5,1)}else{line(-14,-3,-6,-4.5);line(14,-3,6,-4.5)}
   g.fillStyle=hc;g.beginPath();g.moveTo(-3,-23);g.quadraticCurveTo(0,-37,10,-33);g.quadraticCurveTo(2,-31,5,-23);g.closePath();g.fill();g.lineWidth=2;st();return}
- const special=(o.hh&&e==='n')||e==='v';g.save();if((o.hh||o.val||o.helm)&&!special)g.translate(0,o.helm?5:3);
+ const special=(o.hh&&e==='n')||e==='v';g.save();if((o.hh||o.val||o.helm)&&!special)g.translate(0,o.helm?0:3);
  if(o.hh&&e==='n'){g.lineWidth=4.6;g.beginPath();g.moveTo(-19,6);g.quadraticCurveTo(-12,2.5,-5,5);g.moveTo(19,6);g.quadraticCurveTo(12,2.5,5,5);g.stroke();g.lineWidth=4.2;line(-10,9.5,-10,14.5);line(10,9.5,10,14.5);g.lineWidth=3.4;line(-10,17.5,10,17.5);g.lineWidth=3;line(-4,21,4,21)}
  else if(e==='v'){g.lineWidth=3.6;line(-9,9,-9,16);line(9,9,9,16);g.lineWidth=3;g.beginPath();g.moveTo(-8,18.5);g.quadraticCurveTo(0,23.5,8,18.5);g.stroke()}
  else if(e==='n'){line(-15,-1,-4,-1.5);line(15,-1,4,-1.5);line(-9,6,-9,12);line(9,6,9,12);g.lineWidth=2.6;line(-6,17.5,6,17.5)}
