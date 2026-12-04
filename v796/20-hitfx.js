@@ -25,6 +25,7 @@
       const ang = Math.atan2(e.y - player.y, e.x - player.x), flesh = FLESH.has(e.type) || e.type == null, dead = e.hp <= 0, r = e.radius || 14;
       burst(e.x, e.y, ang, dead ? 16 : 7, flesh ? ['#b3242a', '#d93a3a', '#7a1218'] : ['#c9c2b0', '#8a8474'], dead ? 150 : 100, dead ? 0.7 : 0.45, flesh ? 2.4 : 2);
       if (dead) burst(e.x, e.y, ang + Math.PI, 8, '#ffffff', 60, 0.35, 1.6);
+      if (dead) { try { CE.onKill && CE.onKill(e); } catch (_) { } }
       pops.push({ x: e.x + (Math.random() - 0.5) * 8, y: e.y - r - 4, t: 0, v: Math.round(dmg), big: dead });
     }
   }
