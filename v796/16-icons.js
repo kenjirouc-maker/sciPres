@@ -151,6 +151,7 @@
     im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace('<svg ', '<svg width="96" height="96" '));
     return null;
   }
+  CE.itemImage = imgFor;
   const NO_HAND = new Set(['crate', 'minion_crate', 'crate_tier2', 'furnace', 'anvil',                       // placed / opened, not carried visibly
     'gun', 'shotty', 'slugger', 'slugger_pro', 'scrapshot', 'quicksilver', 'sidecover', 'webshot', 'bullflesh', // weapons already have held models
     'rake', 'dull_knife', 'thruster', 'bat', 'powerhouse', 'tetanus_spitter']);
